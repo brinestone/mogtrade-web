@@ -1,14 +1,15 @@
 import { defineConfig } from 'orval';
 export default defineConfig({
-  economy: {
+  mogtrade: {
     output: {
       clean: true,
       mode: 'tags-split',
-      target: 'libs/sdk/mogtrade/api/economy',
+      target: 'libs/sdk/mogtrade/services',
       schemas: {
         type: 'zod',
-        path: 'libs/sdk/mogt`rade/schemas/economy',
+        path: 'libs/sdk/mogtrade/schemas/models',
       },
+      operationSchemas: 'libs/sdk/mogtrade/schemas/payloads',
       client: 'angular',
       override: {
         angular: {
@@ -20,53 +21,7 @@ export default defineConfig({
     },
     input: {
       target:
-        'https://github.com/brinestone/mogtrade-engine/raw/refs/heads/master/openapi/economy/openapi/Economy.openapi.json',
+        'https://github.com/brinestone/mogtrade-engine/raw/refs/heads/master/openapi/api/openapi/Api.openapi.json',
     },
   },
-  auth: {
-    output: {
-      clean: true,
-      mode: 'tags-split',
-      target: 'libs/sdk/mogtrade/api/auth',
-      schemas: {
-        type: 'zod',
-        path: 'libs/sdk/mogtrade/schemas/auth',
-      },
-      client: 'angular',
-      override: {
-        angular: {
-          provideIn: false,
-          runtimeValidation: true,
-          retrievalClient: 'both',
-        },
-      },
-    },
-    input: {
-      target:
-        'https://github.com/brinestone/mogtrade-engine/raw/refs/heads/master/openapi/auth/openapi/Auth.openapi.json',
-    },
-  },
-  // wallet: {
-  //   output: {
-  //     clean: true,
-  //     mode: 'tags-split',
-  //     target: 'libs/sdk/mogtrade/api/wallet',
-  //     schemas: {
-  //       type: 'zod',
-  //       path: 'libs/sdk/mogtrade/schemas/wallet',
-  //     },
-  //     client: 'angular',
-  //     override: {
-  //       angular: {
-  //         provideIn: false,
-  //         runtimeValidation: true,
-  //         retrievalClient: 'both',
-  //       },
-  //     },
-  //   },
-  //   input: {
-  //     target:
-  //       'https://github.com/brinestone/mogtrade-engine/raw/refs/heads/master/openapi/wallet/openapi/Wallet.openapi.json',
-  //   },
-  // },
 });

@@ -3,7 +3,7 @@ allowBuilds:
   esbuild: true
   lmdb: true
   msgpackr-extract: true
-  nx: set this to true or false
+  nx: false
 supportedArchitectures:
   os:
     - current

@@ -1,4 +1,12 @@
-@reference 'tailwindcss';
+@reference "tailwindcss";
+
+:host {
+  @apply grid grid-rows-[auto_1fr] overflow-hidden h-full;
+}
+
+* {
+  @apply scrollbar-thin scrollbar-thumb-(--primary) scrollbar-track-transparent;
+}
 
 [hlmTabsTrigger] {
   @apply cursor-pointer;

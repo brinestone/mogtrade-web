@@ -1,18 +1,18 @@
-<div class="mt-markets">
-  <header class="mt-markets-header border-b">
-    <div class="container">
-      <hlm-tabs tab="markets" class="w-full">
-        <hlm-tabs-list varian="line">
-          <button  hlmTabsTrigger>Markets</button>
-          <button hlmTabsTrigger>Orders</button>
-          <button hlmTabsTrigger>Portfolio</button>
-          <button hlmTabsTrigger>Settings</button>
-        </hlm-tabs-list>
-      </hlm-tabs>
-    </div>
-  </header>
+<header class="mt-markets-header border-b">
+  <div class="container">
+    <hlm-tabs [tab]="currentTab()" (tabActivated)="currentTab.set($event)" class="w-full">
+      <hlm-tabs-list varian="line">
+        @for (tab of tabs; track $index) {
+          <a [routerLink]="tab.path" [hlmTabsTrigger]="tab.path">
+            <ng-icon [name]="tab.icon" />
+            <span>{{ tab.label }}</span>
+          </a>
+        }
+      </hlm-tabs-list>
+    </hlm-tabs>
+  </div>
+</header>
 
-  <main class="container">
-    <router-outlet />
-  </main>
-</div>
+<main class="container h-full overflow-auto">
+  <router-outlet />
+</main>

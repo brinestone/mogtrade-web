@@ -23,6 +23,7 @@ import {
 import {
   HlmSidebarImports,
   HlmSidebarService,
+  HlmSidebarWrapper,
   provideHlmSidebarConfig,
 } from '@spartan-ng/helm/sidebar';
 

@@ -1,11 +1,11 @@
-<div hlmSidebarWrapper class="relative overflow-hidden!">
+<div hlmSidebarWrapper class="relative overflow-hidden h-full">
   <hlm-sidebar class="relative">
     <div hlmSidebarHeader>
       <ul hlmSidebarMenu>
         <li hlmSidebarMenuItem>
           <a routerLink="/" class="flex gap-2 no-underline items-center">
             <img class="max-w-10" alt="logo brand" src="/favicon.ico" />
-            <h1 class="">MogTrade</h1>
+            <!-- <h1 class="">MogTrade</h1> -->
           </a>
         </li>
       </ul>
@@ -19,7 +19,7 @@
                 <a
                   hlmSidebarMenuButton
                   [routerLink]="item.path"
-                  [routerLinkActiveOptions]="{exact: false}"
+                  [routerLinkActiveOptions]="{ exact: false }"
                   [isActive]="rla.isActive"
                   routerLinkActive="active"
                   #rla="routerLinkActive"
@@ -67,26 +67,21 @@
         </li>
       </ul>
     </div>
+  </hlm-sidebar>
+  <main hlmSidebarInset class="h-full block relative">
     <div
       [ngClass]="{
         '-translate-x-1/2': sidebarService.state() == 'expanded',
         'translate-x-[-30%]': sidebarService.state() == 'collapsed',
       }"
-      class="absolute left-full transition-[translate] bg-card rounded-full border-border border-card inline-block top-[90%] shadow-lg z-100"
+      class="absolute left-0 transition-[translate] bg-card rounded-full border-border border-card inline-block top-[90%] shadow-lg z-100"
     >
-      <button hlmSidebarTrigger size="icon-lg" class="text-card-foreground rounded-full">
-        test
-      </button>
+      <button
+        hlmSidebarTrigger
+        size="icon-lg"
+        class="bg-primary text-primary-foreground rounded-full"
+      ></button>
     </div>
-  </hlm-sidebar>
-  <main hlmSidebarInset class="grid grid-rows-[auto_1fr_auto] overflow-hidden">
-    <!-- <header class="flex h-8 border-b border-muted items-center justify-between px-4">
-      <button hlmSidebarTrigger><span class="sr-only"></span></button>
-      header
-    </header> -->
-    <div class="overflow-auto max-h-full">
-      <router-outlet />
-    </div>
-    <!-- <footer class="h-8">bottom stuff</footer> -->
+    <router-outlet />
   </main>
 </div>
