@@ -1,0 +1,22 @@
+<header class="border-b">
+  <div class="container">
+    <hlm-tabs [tab]="currentTab()" (tabActivated)="currentTab.set($event)" class="w-full">
+      <hlm-tabs-list variant="line" class="w-full" role="tablist" aria-label="Market sections">
+        @for (tab of tabs; track tab.path) {
+          <a
+            [routerLink]="tab.path"
+            [hlmTabsTrigger]="tab.path"
+            class="data-[state=active]:bg-background data-[state=active]:text-foreground data-[state=active]:shadow-sm"
+          >
+            <ng-icon [name]="tab.icon" class="mr-2 h-4 w-4" />
+            <span>{{ tab.label }}</span>
+          </a>
+        }
+      </hlm-tabs-list>
+    </hlm-tabs>
+  </div>
+</header>
+
+<main class="container h-full overflow-auto p-4">
+  <router-outlet />
+</main>

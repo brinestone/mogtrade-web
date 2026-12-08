@@ -8,6 +8,7 @@ You are an expert in TypeScript, Angular, and scalable web application developme
 
 ## Angular Best Practices
 
+- Use the angular mcp server for generating components.
 - Employ Test-Driven Development methodology when developing components.
 - Always use standalone components over NgModules
 - Must NOT set `standalone: true` inside Angular decorators. It's the default in Angular v20+.

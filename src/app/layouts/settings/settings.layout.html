@@ -1,0 +1,21 @@
+<div class="flex flex-col h-full">
+  <div class="border-b border-border">
+    <hlm-tabs [tab]="currentTab()" (tabActivated)="currentTab.set($event)" class="w-full">
+      <hlm-tabs-list variant="line" class="w-full" role="tablist" aria-label="Settings sections">
+        @for (tab of tabs; track tab.id) {
+          <a
+            [routerLink]="tab.path"
+            [hlmTabsTrigger]="tab.id"
+            class="data-[state=active]:bg-background data-[state=active]:text-foreground data-[state=active]:shadow-sm"
+          >
+            <ng-icon [name]="tab.icon" class="mr-2 h-4 w-4" />
+            {{ tab.label }}
+          </a>
+        }
+      </hlm-tabs-list>
+    </hlm-tabs>
+  </div>
+  <div class="flex-1 overflow-y-auto p-6">
+    <router-outlet />
+  </div>
+</div>

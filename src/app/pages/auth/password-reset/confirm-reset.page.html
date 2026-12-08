@@ -1,0 +1,31 @@
+<div hlmCardHeader class="text-center">
+  @if (loading()) {
+    <hlm-spinner class="mx-auto mb-4" />
+    <p class="text-muted-foreground">Verifying reset token...</p>
+  } @else if (valid()) {
+    <div class="mx-auto mb-4 p-3 rounded-full bg-green-100 text-green-600 w-fit">
+      <ng-icon name="lucideCheckCircle" class="h-8 w-8" />
+    </div>
+    <h3 hlmCardTitle>Token Verified</h3>
+    <p class="text-muted-foreground mt-2">You can now set a new password.</p>
+  } @else {
+    <div class="mx-auto mb-4 p-3 rounded-full bg-destructive/10 text-destructive w-fit">
+      <ng-icon name="lucideAlertCircle" class="h-8 w-8" />
+    </div>
+    <h3 hlmCardTitle>Invalid Token</h3>
+    <p class="text-muted-foreground mt-2">{{ error() }}</p>
+  }
+</div>
+<div hlmCardContent class="text-center">
+  @if (valid()) {
+    <button hlmBtn (click)="goToNewPassword()" class="w-full">
+      <ng-icon name="lucideKey" class="mr-2 h-4 w-4" />
+      Set New Password
+    </button>
+  } @else {
+    <button hlmBtn variant="outline" (click)="requestNewLink()">
+      <ng-icon name="lucideRefreshCw" class="mr-2 h-4 w-4" />
+      Request New Link
+    </button>
+  }
+</div>

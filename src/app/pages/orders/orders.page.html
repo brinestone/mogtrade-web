@@ -1,0 +1,30 @@
+<div class="space-y-6">
+  <div class="flex items-center justify-between">
+    <div>
+      <h1 class="text-3xl font-bold tracking-tight">Orders</h1>
+      <p class="text-muted-foreground mt-1">View and manage your orders</p>
+    </div>
+    <div class="flex gap-2">
+      <button hlmBtn variant="outline">
+        <ng-icon name="lucideFilter" class="mr-2 h-4 w-4" />
+        Filter
+      </button>
+      <button hlmBtn>
+        <ng-icon name="lucidePlus" class="mr-2 h-4 w-4" />
+        New Order
+      </button>
+    </div>
+  </div>
+
+  <div hlmCard>
+    <div hlmCardContent class="py-12 text-center">
+      <ng-icon name="lucideList" class="h-12 w-12 text-muted-foreground/50 mx-auto mb-4" />
+      <h3 class="text-lg font-medium mb-2">No Orders Yet</h3>
+      <p class="text-muted-foreground mb-4">Your order history will appear here</p>
+      <button hlmBtn>
+        <ng-icon name="lucidePlus" class="mr-2 h-4 w-4" />
+        Place Your First Order
+      </button>
+    </div>
+  </div>
+</div>

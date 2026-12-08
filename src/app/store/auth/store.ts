@@ -5,16 +5,19 @@ import { patchState, signalStore, withHooks, withMethods, withState } from '@ngr
 import { Events, withEventHandlers } from '@ngrx/signals/events';
 import { produce } from 'immer';
 import { jwtDecode, JwtPayload } from 'jwt-decode';
-import { tap } from 'rxjs';
+import { tap, Observable } from 'rxjs';
 import { Principal } from '../../../models/principal';
 import { isJwtValid, isOnBrowser } from '../../utils';
 import { authEvents } from './events';
+import { CredentialSignInResponseContentOutput } from '@mogtrade/sdk/schemas/models';
+import { getDeviceId } from '../../utils/device-id';
 
 export interface AuthStoreState {
   principal: Principal | null;
   accessToken: string | null;
   signedIn: boolean;
   signingIn: boolean;
+  deviceId: string;
 }
 
 const defaultState: AuthStoreState = {
@@ -22,14 +25,19 @@ const defaultState: AuthStoreState = {
   signedIn: false,
   accessToken: null,
   signingIn: false,
+  deviceId: '',
 };
 
 export const AuthStore = signalStore(
   withState(defaultState),
-  withMethods((store) => ({
+  withMethods((store, authService = inject(AuthService)) => ({
     reset() {
       patchState(store, defaultState);
       sessionStorage.removeItem('act');
+    },
+    initializeDeviceId() {
+      const deviceId = getDeviceId();
+      patchState(store, (state) => ({ ...state, deviceId }));
     },
     updatePrincipal: (token: string) => {
       const principal = parsePrincipal(token);
@@ -49,6 +57,18 @@ export const AuthStore = signalStore(
         }),
       );
     },
+    signIn: (credentials: { email: string; password: string }): Observable<CredentialSignInResponseContentOutput> => {
+      const deviceId = store.deviceId();
+      return authService.credentialSignIn(credentials, {
+        headers: { 'X-D-Id': deviceId },
+      });
+    },
+    rotateToken: () => {
+      const deviceId = store.deviceId();
+      return authService.rotateAccessToken({
+        headers: { 'X-D-Id': deviceId },
+      });
+    },
   })),
   withEventHandlers((store, events = inject(Events), router = inject(Router)) => ({
     signOut: events.on(authEvents.signOut).pipe(
@@ -61,6 +81,8 @@ export const AuthStore = signalStore(
   withHooks({
     onInit(store) {
       if (!isOnBrowser()) return;
+      store.initializeDeviceId();
+
       const storedToken = sessionStorage.getItem('act');
       if (storedToken) {
         store.updatePrincipal(storedToken);

@@ -1,0 +1,78 @@
+<div hlmCardHeader>
+  <h3 hlmCardTitle>Create Your Account</h3>
+</div>
+<div hlmCardContent>
+  @if (form().errors().length > 0) {
+    <div hlmAlert class="my-3" variant="destructive">
+      <ng-icon name="lucideAlertCircle" />
+      <h4 hlmAlertTitle>Sign up Failed</h4>
+      @for (err of form().errors(); track $index) {
+        <p hlmAlertDescription>{{ err.message }}</p>
+      }
+    </div>
+  }
+  <form id="signup-form" [formRoot]="form">
+    <div hlmFieldGroup class="space-y-2">
+      <div class="grid gap-2 md:grid-cols-2">
+        <div hlmField>
+          <label hlmFieldLabel for="firstName">First Name</label>
+          <input hlmInput type="text" id="firstName" [formField]="form.firstName" autocomplete="given-name" />
+          @for (err of form.firstName().errors(); track $index) {
+            <hlm-field-error>{{ err.message }}</hlm-field-error>
+          }
+        </div>
+        <div hlmField>
+          <label hlmFieldLabel for="lastName">Last Name</label>
+          <input hlmInput type="text" id="lastName" [formField]="form.lastName" autocomplete="family-name" />
+          @for (err of form.lastName().errors(); track $index) {
+            <hlm-field-error>{{ err.message }}</hlm-field-error>
+          }
+        </div>
+      </div>
+      <div hlmField>
+        <label hlmFieldLabel for="email">Email</label>
+        <input hlmInput type="email" id="email" [formField]="form.email" autocomplete="email" />
+        @for (err of form.email().errors(); track $index) {
+          <hlm-field-error>{{ err.message }}</hlm-field-error>
+        }
+      </div>
+      @if (flowStep() >= 1) {
+        <div hlmField>
+          <label hlmFieldLabel for="password">Password</label>
+          <tm-password id="password" [formField]="form.password" autocomplete="new-password" />
+          @for (err of form.password().errors(); track $index) {
+            <hlm-field-error>{{ err.message }}</hlm-field-error>
+          }
+        </div>
+        <div hlmField>
+          <label hlmFieldLabel for="confirmPassword">Confirm Password</label>
+          <tm-password id="confirmPassword" [formField]="form.confirmPassword" autocomplete="new-password" />
+          @for (err of form.confirmPassword().errors(); track $index) {
+            <hlm-field-error>{{ err.message }}</hlm-field-error>
+          }
+        </div>
+      }
+    </div>
+  </form>
+</div>
+<div hlmCardFooter class="flex-col gap-2">
+  <button
+    [disabled]="
+      (form.firstName().invalid() || form.lastName().invalid() || form.email().invalid() ||
+        (flowStep() >= 1 && (form.password().invalid() || form.confirmPassword().invalid()))) ||
+      form().submitting()
+    "
+    hlmBtn
+    type="submit"
+    form="signup-form"
+    class="w-full"
+  >
+    @if (form().submitting()) {
+      <hlm-spinner icon="lucideLoader" />
+    } @else {
+      <span>
+        {{ flowStep() == 0 ? 'Continue' : 'Create Account' }}
+      </span>
+    }
+  </button>
+</div>
