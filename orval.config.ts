@@ -20,8 +20,7 @@ export default defineConfig({
       },
     },
     input: {
-      target:
-        'https://github.com/brinestone/mogtrade-engine/raw/refs/heads/master/openapi/api/openapi/Api.openapi.json',
+      target: 'http://localhost:5000/api/_docs/openapi.json',
     },
   },
 });

@@ -7,7 +7,6 @@
 import * as zod from 'zod';
 
 export const RotateAccessTokenHeaders = zod.object({
-  "X-Refresh-Token": zod.string().describe('The refresh token from previous sign in\/refresh requests'),
   "X-d-Id": zod.string().describe('The device id')
 })
 

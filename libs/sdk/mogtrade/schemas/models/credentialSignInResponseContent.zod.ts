@@ -7,8 +7,7 @@
 import * as zod from 'zod';
 
 export const CredentialSignInResponseContent = zod.object({
-  "accessToken": zod.string().describe('The  access token (JWT) granted to the user'),
-  "refreshToken": zod.string().describe('The refresh token')
+  "accessToken": zod.string().describe('The  access token (JWT) granted to the user')
 })
 
 export type CredentialSignInResponseContent = zod.input<typeof CredentialSignInResponseContent>;

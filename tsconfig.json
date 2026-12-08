@@ -14,7 +14,7 @@
     "module": "preserve",
     "paths": {
       "@mogtrade/components/*": ["./src/app/components/*"],
-      "@mogtrade/sdk/*": ["./libs/sdk/mogtrade/api/*"],
+      "@mogtrade/sdk/*": ["./libs/sdk/mogtrade/*"],
       "@mogtrade/sdk/models/*": ["./libs/sdk/mogtrade/schemas/*"],
       "@mogtrade/app/*": ["./src/app/*"],
       "@spartan-ng/helm/sonner": ["./libs/ui/sonner/src/index.ts"],
@@ -38,7 +38,8 @@
       "@spartan-ng/helm/tooltip": ["./libs/ui/tooltip/src/index.ts"],
       "@spartan-ng/helm/avatar": ["./libs/ui/avatar/src/index.ts"],
       "@spartan-ng/helm/dropdown-menu": ["./libs/ui/dropdown-menu/src/index.ts"],
-      "@spartan-ng/helm/tabs": ["./libs/ui/tabs/src/index.ts"]
+      "@spartan-ng/helm/tabs": ["./libs/ui/tabs/src/index.ts"],
+      "@spartan-ng/helm/progress": ["./libs/ui/progress/src/index.ts"]
     }
   },
   "angularCompilerOptions": {
@@ -50,6 +51,9 @@
   "references": [
     {
       "path": "./tsconfig.app.json"
+    },
+    {
+      "path": "./tsconfig.spec.json"
     }
   ]
 }

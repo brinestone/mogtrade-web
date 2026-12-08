@@ -228,6 +228,39 @@ export class OrderService {
       }
     );
   }
+/**
+ * Cancels an open or partially-filled order and refunds held escrow funds for buy orders.
+ */
+ cancelOrder<TData = void>(id: string, options?: HttpClientBodyOptions): Observable<TData>;
+ cancelOrder<TData = void>(id: string, options?: HttpClientEventOptions): Observable<HttpEvent<TData>>;
+ cancelOrder<TData = void>(id: string, options?: HttpClientResponseOptions): Observable<AngularHttpResponse<TData>>;
+  cancelOrder<TData = void>(
+    id: string, options?: HttpClientObserveOptions): Observable<TData | HttpEvent<TData> | AngularHttpResponse<TData>> {
+    if (options?.observe === 'events') {
+      return this.http.delete<TData>(
+      `/api/v1/orders/${id}`,{
+        ...(options as Omit<NonNullable<typeof options>, 'observe'>),
+        observe: 'events',
+      }
+    );
+    }
+
+    if (options?.observe === 'response') {
+      return this.http.delete<TData>(
+      `/api/v1/orders/${id}`,{
+        ...(options as Omit<NonNullable<typeof options>, 'observe'>),
+        observe: 'response',
+      }
+    );
+    }
+
+    return this.http.delete<TData>(
+      `/api/v1/orders/${id}`,{
+        ...(options as Omit<NonNullable<typeof options>, 'observe'>),
+        observe: 'body',
+      }
+    );
+  }
  findOrder(id: string, options?: HttpClientBodyOptions): Observable<FindOrderResponseContentOutput>;
  findOrder(id: string, options?: HttpClientEventOptions): Observable<HttpEvent<FindOrderResponseContentOutput>>;
  findOrder(id: string, options?: HttpClientResponseOptions): Observable<AngularHttpResponse<FindOrderResponseContentOutput>>;

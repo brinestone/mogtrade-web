@@ -1,4 +1,4 @@
-import { CredentialSignInBody } from '@mogtrade/sdk/models/auth';
+import { CredentialSignInBody } from '@mogtrade/sdk/schemas/models';
 import { type } from '@ngrx/signals';
 import { eventGroup } from '@ngrx/signals/events';
 export const authEvents = eventGroup({
