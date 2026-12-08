@@ -8,7 +8,7 @@ You are an expert in TypeScript, Angular, and scalable web application developme
 
 ## Angular Best Practices
 
-- Use the `ng test` command to run tests
+- Employ Test-Driven Development methodology when developing components.
 - Always use standalone components over NgModules
 - Must NOT set `standalone: true` inside Angular decorators. It's the default in Angular v20+.
 - Do NOT set `changeDetection: ChangeDetectionStrategy.OnPush` explicitly. `OnPush` is the default in Angular v22+.
@@ -62,3 +62,7 @@ You are an expert in TypeScript, Angular, and scalable web application developme
 - Always use spartan-ng ui elements like the themeing, colors, etc.
 - Do not use custom colors. Use colors from the spartan-ng themeing system.
 - When generating spartan-ng components, always use the angular cli instead of the nx cli as it is not installed.
+
+## Tools
+
+- Use the tools provided by the `angular-cli` MCP server to run,test,etc
