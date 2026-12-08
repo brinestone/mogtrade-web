@@ -1,19 +1,18 @@
 import { inject, Provider } from '@angular/core';
-import { AuthService } from '@mogtrade/sdk/auth';
+import { Router } from '@angular/router';
+import { AuthService } from '@mogtrade/sdk/services';
 import { patchState, signalStore, withHooks, withMethods, withState } from '@ngrx/signals';
+import { Events, withEventHandlers } from '@ngrx/signals/events';
 import { produce } from 'immer';
 import { jwtDecode, JwtPayload } from 'jwt-decode';
+import { tap } from 'rxjs';
 import { Principal } from '../../../models/principal';
 import { isJwtValid, isOnBrowser } from '../../utils';
-import { Events, withEventHandlers } from '@ngrx/signals/events';
 import { authEvents } from './events';
-import { tap } from 'rxjs';
-import { Router } from '@angular/router';
 
 export interface AuthStoreState {
   principal: Principal | null;
   accessToken: string | null;
-  refreshToken: string | null;
   signedIn: boolean;
   signingIn: boolean;
 }
@@ -22,7 +21,6 @@ const defaultState: AuthStoreState = {
   principal: null,
   signedIn: false,
   accessToken: null,
-  refreshToken: null,
   signingIn: false,
 };
 
@@ -31,8 +29,7 @@ export const AuthStore = signalStore(
   withMethods((store) => ({
     reset() {
       patchState(store, defaultState);
-      localStorage.removeItem('rt');
-      localStorage.removeItem('act');
+      sessionStorage.removeItem('act');
     },
     updatePrincipal: (token: string) => {
       const principal = parsePrincipal(token);
@@ -44,16 +41,8 @@ export const AuthStore = signalStore(
         }),
       );
     },
-    storeRefreshToken: (token: string) => {
-      localStorage.setItem('rt', token);
-      patchState(store, (u) =>
-        produce(u, (draft) => {
-          draft.refreshToken = token;
-        }),
-      );
-    },
     storeAccessToken: (token: string) => {
-      localStorage.setItem('act', token);
+      sessionStorage.setItem('act', token);
       patchState(store, (u) =>
         produce(u, (draft) => {
           draft.accessToken = token;
@@ -72,7 +61,7 @@ export const AuthStore = signalStore(
   withHooks({
     onInit(store) {
       if (!isOnBrowser()) return;
-      const storedToken = localStorage.getItem('act');
+      const storedToken = sessionStorage.getItem('act');
       if (storedToken) {
         store.updatePrincipal(storedToken);
         patchState(store, () => ({ accessToken: storedToken }));
