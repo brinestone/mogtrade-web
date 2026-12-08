@@ -1,0 +1,47 @@
+<div class="max-w-2xl space-y-6">
+  <div>
+    <h1 class="text-3xl font-bold tracking-tight">Profile</h1>
+    <p class="text-muted-foreground mt-1">Manage your account profile and preferences.</p>
+  </div>
+
+  <hlm-card class="space-y-6 p-6">
+    <div class="flex items-center gap-4">
+      <hlm-avatar class="h-20 w-20">
+        <img hlmAvatarImage [src]="principal()?.photo" alt="avatar" />
+        <span hlmAvatarFallback class="text-2xl">{{ principal()?.displayName?.charAt(0) ?? 'U' }}</span>
+      </hlm-avatar>
+      <div>
+        <h2 class="text-xl font-semibold">{{ principal()?.displayName ?? 'User' }}</h2>
+        <p class="text-muted-foreground">{{ principal()?.email }}</p>
+      </div>
+    </div>
+
+    <hlm-card-footer class="flex justify-end gap-2">
+      <button hlmBtn variant="outline">
+        <ng-icon name="lucideEdit" class="mr-2 h-4 w-4" />
+        Edit Profile
+      </button>
+    </hlm-card-footer>
+  </hlm-card>
+
+  <hlm-card class="space-y-4 p-6">
+    <h3 class="text-lg font-medium">Account Information</h3>
+    <dl class="space-y-3 text-sm">
+      <div class="flex justify-between">
+        <dt class="text-muted-foreground">User ID</dt>
+        <dd class="font-mono">{{ principal()?.id }}</dd>
+      </div>
+      <div class="flex justify-between">
+        <dt class="text-muted-foreground">Email Verified</dt>
+        <dd class="flex items-center gap-2">
+          @if (principal()?.emailVerified) {
+            <ng-icon name="lucideCheck" class="h-4 w-4 text-green-500" />
+            Yes
+          } @else {
+            <span class="text-muted-foreground">No</span>
+          }
+        </dd>
+      </div>
+    </dl>
+  </hlm-card>
+</div>

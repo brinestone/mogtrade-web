@@ -22,6 +22,7 @@ import { HlmInputGroup, HlmInputGroupImports } from '@spartan-ng/helm/input-grou
 			[type]="_inputType()"
 			(input)="value.set($event.target.value)"
 			(blur)="touchedChange.emit(true)"
+			data-testid="password-field"
 		/>
 		<hlm-input-group-addon align="inline-end">
 			<button hlmInputGroupButton size="icon-xs" (click)="togglePasswordVisibility()">
