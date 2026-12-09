@@ -19,8 +19,11 @@
   --text-secondary: #6b7280;
   --text-muted: #9ca3af;
   --primary-color: var(--bright-blue);
-  --primary-light: #e8f0fe;
   --primary-dark: #0047ab;
+  --primary-light: #e8f0fe;
+  --accent-color: var(--electric-violet);
+  --accent-dark: #5b21b6;
+  --accent-light: #ede9fe;
   --success-color: #10b981;
   --warning-color: #f59e0b;
   --error-color: #ef4444;
@@ -55,74 +58,13 @@
   direction: rtl;
 }
 
-.app-header {
-  position: sticky;
-  top: 0;
-  z-index: 100;
-  background: var(--surface-color);
-  border-bottom: 1px solid var(--border-color);
-  box-shadow: var(--shadow-sm);
-}
-
-.header-content {
-  max-width: 1400px;
-  margin: 0 auto;
-  padding: 1rem 1.5rem;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1.5rem;
-}
-
-.app-title {
-  font-size: 1.5rem;
-  font-weight: 700;
-  color: var(--text-primary);
-  margin: 0;
-  letter-spacing: -0.02em;
-  background: linear-gradient(90deg, var(--bright-blue), var(--electric-violet));
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-}
-
-.header-nav {
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-}
-
 .app-main {
-  max-width: 1400px;
-  margin: 0 auto;
-  padding: 2rem 1.5rem;
-  flex: 1;
+  min-height: calc(100vh - 64px);
 }
 
-.app-footer {
-  border-top: 1px solid var(--border-color);
-  background: var(--surface-color);
-  padding: 1.5rem;
-  text-align: center;
-}
-
-.app-footer p {
-  margin: 0;
-  font-size: 0.875rem;
-  color: var(--text-secondary);
-}
-
-@media (max-width: 640px) {
-  .header-content {
-    padding: 0.75rem 1rem;
-  }
-  
-  .app-title {
-    font-size: 1.25rem;
-  }
-  
+@media (max-width: 768px) {
   .app-main {
-    padding: 1.5rem 1rem;
+    min-height: calc(100vh - 56px);
   }
 }
 
@@ -147,6 +89,7 @@
     --text-secondary: #9ca3af;
     --text-muted: #6b7280;
     --primary-light: #1e3a5f;
+    --accent-light: #312e81;
     --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
     --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.4), 0 2px 4px -2px rgba(0, 0, 0, 0.3);
     --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.4), 0 4px 6px -4px rgba(0, 0, 0, 0.3);
