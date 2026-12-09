@@ -3,3 +3,9 @@ allowBuilds:
   esbuild: true
   lmdb: true
   msgpackr-extract: true
+
+supportedArchitectures:
+  os:
+    - current
+  cpu:
+    - current
