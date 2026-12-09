@@ -1,76 +1,19 @@
 import { Component, signal, computed, HostListener } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterLink } from '@angular/router';
+import { HeroSectionComponent } from '@app/shared/components/hero-section/hero-section';
 
 @Component({
   selector: 'app-landing-page',
   standalone: true,
-  imports: [CommonModule, RouterLink],
+  imports: [CommonModule, RouterLink, HeroSectionComponent],
   template: `
     <!-- Skip link for accessibility -->
     <a href="#main-content" class="skip-link" i18n="@@landing.skipToContent">Skip to main content</a>
 
     <main id="main-content" class="landing-page" role="main">
-      <!-- Hero Section -->
-      <section class="hero" aria-labelledby="hero-title">
-        <div class="hero-container">
-          <div class="hero-content">
-            <div class="hero-badge" i18n="@@landing.hero.badge">New: AI-Powered Trading Assistant</div>
-            <h1 id="hero-title" class="hero-title" i18n="@@landing.hero.title">
-              Trade Smarter with
-              <span class="hero-highlight">MogTrade</span>
-            </h1>
-            <p class="hero-description" i18n="@@landing.hero.description">
-              The intelligent trading platform that combines advanced analytics, AI insights, and seamless execution. 
-              Built for traders who demand precision, speed, and security.
-            </p>
-            <div class="hero-actions">
-              <a routerLink="/signup" class="btn btn-primary btn-lg" i18n="@@landing.hero.ctaPrimary">Start Free Trial</a>
-              <a routerLink="/demo" class="btn btn-outline btn-lg" i18n="@@landing.hero.ctaSecondary">Watch Demo</a>
-            </div>
-            <div class="hero-trust" i18n="@@landing.hero.trust">
-              Trusted by 10,000+ traders worldwide
-            </div>
-          </div>
-          <div class="hero-visual">
-            <div class="hero-dashboard-preview" aria-hidden="true">
-              <div class="dashboard-header">
-                <div class="dashboard-dots">
-                  <span></span><span></span><span></span>
-                </div>
-              </div>
-              <div class="dashboard-content">
-                <div class="chart-placeholder">
-                  <svg viewBox="0 0 400 200" fill="none" stroke="currentColor" stroke-width="2">
-                    <path d="M20,150 L50,120 L80,140 L110,100 L140,130 L170,90 L200,110 L230,80 L260,100 L290,70 L320,90 L350,60 L380,50" 
-                          stroke="url(#gradient)" stroke-linecap="round" stroke-linejoin="round"></path>
-                    <defs>
-                      <linearGradient id="gradient" x1="0%" y1="0%" x2="100%" y2="0%">
-                        <stop offset="0%" stop-color="#3b82f6"></stop>
-                        <stop offset="100%" stop-color="#8b5cf6"></stop>
-                      </linearGradient>
-                    </defs>
-                  </svg>
-                </div>
-                <div class="dashboard-metrics">
-                  <div class="metric">
-                    <span class="metric-value">$127,432</span>
-                    <span class="metric-label" i18n="@@landing.hero.portfolioValue">Portfolio Value</span>
-                  </div>
-                  <div class="metric positive">
-                    <span class="metric-value">+12.4%</span>
-                    <span class="metric-label" i18n="@@landing.hero.todayChange">Today's Change</span>
-                  </div>
-                  <div class="metric">
-                    <span class="metric-value">247</span>
-                    <span class="metric-label" i18n="@@landing.hero.activeTrades">Active Trades</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
+      <!-- Hero Section with Tabbed Asset Cards -->
+      <app-hero-section />
 
       <!-- Features Section -->
       <section class="features" aria-labelledby="features-title">
@@ -292,175 +235,6 @@ import { RouterLink } from '@angular/router';
       max-width: 1280px;
       margin: 0 auto;
       padding: 0 1.5rem;
-    }
-
-    /* Hero Section */
-    .hero {
-      padding: 6rem 0 8rem;
-      background: linear-gradient(180deg, var(--surface-color, #fff) 0%, color-mix(in srgb, var(--primary-color, #3b82f6) 3%, transparent) 100%);
-    }
-
-    .hero-container {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 4rem;
-      align-items: center;
-      max-width: 1280px;
-      margin: 0 auto;
-      padding: 0 1.5rem;
-    }
-
-    .hero-badge {
-      display: inline-flex;
-      align-items: center;
-      padding: 0.375rem 1rem;
-      font-size: 0.8125rem;
-      font-weight: 600;
-      color: var(--primary-color, #3b82f6);
-      background: var(--primary-light, #dbeafe);
-      border-radius: 9999px;
-      margin-bottom: 1.5rem;
-      animation: fadeInUp 0.6s ease-out;
-    }
-
-    .hero-title {
-      font-size: clamp(2.5rem, 5vw, 4rem);
-      font-weight: 800;
-      line-height: 1.1;
-      color: var(--text-primary, #111827);
-      letter-spacing: -0.03em;
-      margin: 0 0 1.5rem;
-      animation: fadeInUp 0.6s ease-out 0.1s both;
-    }
-
-    .hero-highlight {
-      background: linear-gradient(135deg, var(--primary-color, #3b82f6), var(--accent-color, #8b5cf6));
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-    }
-
-    .hero-description {
-      font-size: 1.25rem;
-      line-height: 1.7;
-      color: var(--text-secondary, #6b7280);
-      margin: 0 0 2rem;
-      max-width: 540px;
-      animation: fadeInUp 0.6s ease-out 0.2s both;
-    }
-
-    .hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 1rem;
-      margin-bottom: 2rem;
-      animation: fadeInUp 0.6s ease-out 0.3s both;
-    }
-
-    .hero-trust {
-      font-size: 0.875rem;
-      color: var(--text-muted, #9ca3af);
-      animation: fadeInUp 0.6s ease-out 0.4s both;
-    }
-
-    .hero-visual {
-      display: flex;
-      justify-content: center;
-      animation: fadeInUp 0.6s ease-out 0.2s both;
-    }
-
-    .hero-dashboard-preview {
-      width: 100%;
-      max-width: 500px;
-      background: var(--surface-color, #fff);
-      border: 1px solid var(--border-color, #e5e7eb);
-      border-radius: 1rem;
-      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.15);
-      overflow: hidden;
-    }
-
-    .dashboard-header {
-      display: flex;
-      align-items: center;
-      padding: 0.75rem 1rem;
-      background: var(--surface-hover, #f3f4f6);
-      border-bottom: 1px solid var(--border-color, #e5e7eb);
-    }
-
-    .dashboard-dots {
-      display: flex;
-      gap: 0.375rem;
-    }
-
-    .dashboard-dots span {
-      width: 12px;
-      height: 12px;
-      border-radius: 50%;
-      background: var(--border-color, #d1d5db);
-    }
-
-    .dashboard-dots span:first-child { background: #ef4444; }
-    .dashboard-dots span:nth-child(2) { background: #f59e0b; }
-    .dashboard-dots span:last-child { background: #10b981; }
-
-    .dashboard-content {
-      padding: 1.5rem;
-    }
-
-    .chart-placeholder {
-      height: 160px;
-      margin-bottom: 1.5rem;
-    }
-
-    .chart-placeholder svg {
-      width: 100%;
-      height: 100%;
-    }
-
-    .dashboard-metrics {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 1rem;
-    }
-
-    .metric {
-      padding: 1rem;
-      background: var(--surface-hover, #f3f4f6);
-      border-radius: 0.75rem;
-      text-align: center;
-    }
-
-    .metric.positive .metric-value {
-      color: #10b981;
-    }
-
-    .metric-value {
-      display: block;
-      font-size: 1.5rem;
-      font-weight: 700;
-      color: var(--text-primary, #111827);
-      line-height: 1.2;
-    }
-
-    .metric-label {
-      display: block;
-      font-size: 0.75rem;
-      font-weight: 500;
-      color: var(--text-muted, #9ca3af);
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      margin-top: 0.25rem;
-    }
-
-    @keyframes fadeInUp {
-      from {
-        opacity: 0;
-        transform: translateY(20px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
     }
 
     /* Buttons */
