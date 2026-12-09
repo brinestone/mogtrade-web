@@ -555,7 +555,7 @@ import {
 } from '@angular/forms/signals';
 
 @Component({
-  selector: 'app-root',
+  selector: 'mt-root',
   imports: [FormField],
   templateUrl: './app.html',
 })

@@ -57,7 +57,7 @@ export class Example {}
 
 ## Scopes of Providers
 
-- **Application Bootstrap**: Global singletons. Use for HTTP clients, logging, or app-wide config.
+- **Application Bootstrap**: Global singletons. Use for HTTP clients, logging, or mt-wide config.
 - **Component/Directive**: Isolated instances. Use for component-specific state or forms. Services are destroyed when the component is destroyed.
 - **Route**: Feature-specific services loaded only with specific routes.
 

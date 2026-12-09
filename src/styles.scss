@@ -179,3 +179,8 @@
     letter-spacing: var(--tracking-normal);
   }
 }
+
+html,
+body {
+  @apply w-full h-full;
+}

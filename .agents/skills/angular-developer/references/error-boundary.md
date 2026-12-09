@@ -8,9 +8,9 @@ and blank the page.
 
 ```html
 @boundary {
-<app-risky-component />
+<mt-risky-component />
 } @error {
-<app-error-fallback [error]="$error" />
+<mt-error-fallback [error]="$error" />
 }
 ```
 
@@ -21,7 +21,7 @@ content:
 
 ```html
 @boundary {
-<app-flaky-component />
+<mt-flaky-component />
 } @error {
 <p>Loading failed.</p>
 <button (click)="$reset()">Try again</button>
@@ -35,9 +35,9 @@ Reach for the implicit `$error`/`$reset()` shown above by default. Only bind nam
 
 ```angular-html
 @boundary {
-  <app-risky-component />
+  <mt-risky-component />
 } @error (let err; reset = $reset; when isNetworkError(err)) {
-  <app-network-error [error]="$error" />
+  <mt-network-error [error]="$error" />
   <button (click)="reset()">Retry</button>
 } @error {
   <p>Something went wrong.</p>
@@ -59,5 +59,5 @@ component and its projected content in a `@boundary` in the parent template. A `
 ## When to use it
 
 `@boundary` is template-scoped and declarative, for isolating a specific risky subtree so it
-cannot take down the rest of the view. It does not replace `ErrorHandler`, the app-wide imperative
+cannot take down the rest of the view. It does not replace `ErrorHandler`, the mt-wide imperative
 error hook.

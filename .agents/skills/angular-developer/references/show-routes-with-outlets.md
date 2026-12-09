@@ -7,9 +7,9 @@ The `RouterOutlet` directive is a placeholder where Angular renders the componen
 Include `<router-outlet />` in your template. Angular inserts the routed component as a sibling immediately following the outlet.
 
 ```html
-<app-header /> <router-outlet />
+<mt-header /> <router-outlet />
 <!-- Route content appears here -->
-<app-footer />
+<mt-footer />
 ```
 
 ## Nested Outlets

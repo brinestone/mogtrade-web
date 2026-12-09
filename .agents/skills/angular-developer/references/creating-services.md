@@ -51,7 +51,7 @@ import {Component, inject} from '@angular/core';
 import {BasicDataStore} from './basic-data-store.service';
 
 @Component({
-  selector: 'app-example',
+  selector: 'mt-example',
   template: `
     <div>
       <p>Data items: {{ dataStore.data().length }}</p>

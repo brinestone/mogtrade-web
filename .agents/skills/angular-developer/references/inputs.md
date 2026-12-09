@@ -10,7 +10,7 @@ Declare inputs using the `input()` function. This returns an `InputSignal`.
 import {Component, input, computed} from '@angular/core';
 
 @Component({
-  selector: 'app-user',
+  selector: 'mt-user',
   template: `<p>{{ label() }} ({{ age() }})</p>`,
 })
 export class User {
@@ -28,7 +28,7 @@ export class User {
 ### Usage in Template
 
 ```html
-<app-user [name]="userName" [age]="25" />
+<mt-user [name]="userName" [age]="25" />
 ```
 
 ## Configuration Options

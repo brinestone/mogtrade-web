@@ -8,7 +8,7 @@ Styles can be defined inline or in separate files.
 
 ```ts
 @Component({
-  selector: 'app-photo',
+  selector: 'mt-photo',
   // Inline styles
   styles: `
     img {

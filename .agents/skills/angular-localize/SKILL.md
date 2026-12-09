@@ -178,7 +178,7 @@ import { Component, Inject, LOCALE_ID } from '@angular/core';
 import { CurrencyPipe, DatePipe } from '@angular/common';
 
 @Component({
-  selector: 'app-summary',
+  selector: 'mt-summary',
   standalone: true,
   imports: [CurrencyPipe, DatePipe],
   template: `

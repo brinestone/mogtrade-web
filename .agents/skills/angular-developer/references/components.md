@@ -8,7 +8,7 @@ Use the `@Component` decorator to define a component's metadata.
 
 ```ts
 @Component({
-  selector: 'app-profile',
+  selector: 'mt-profile',
   template: `
     <img src="profile.jpg" alt="Profile photo" />
     <button (click)="save()">Save</button>
@@ -41,9 +41,9 @@ To use a component, add it to the `imports` array of the consuming component and
 
 ```ts
 @Component({
-  selector: 'app-root',
+  selector: 'mt-root',
   imports: [Profile],
-  template: `<app-profile />`,
+  template: `<mt-profile />`,
 })
 export class App {}
 ```
@@ -56,13 +56,13 @@ Angular supports self-closing tags for custom components.
 
 ```html
 <!-- Preferred: concise and modern -->
-<app-profile />
-<app-user-card [user]="currentUser()" />
+<mt-profile />
+<mt-user-card [user]="currentUser()" />
 <router-outlet />
 
 <!-- Avoid: redundant closing tags for empty elements -->
-<app-profile></app-profile>
-<app-user-card [user]="currentUser()"></app-user-card>
+<mt-profile></mt-profile>
+<mt-user-card [user]="currentUser()"></mt-user-card>
 <router-outlet></router-outlet>
 ```
 
@@ -123,8 +123,8 @@ Reading a signal (`count()`, `items()`) is fine, and so is a trivial lookup. For
 The `@switch` block renders content based on a value. It uses strict equality (`===`) and has **no fallthrough**.
 
 ```html
-@switch (status()) { @case ('loading') { <app-spinner /> } @case ('error') { <app-error-msg /> }
-@case ('success') { <app-data-grid /> } @default {
+@switch (status()) { @case ('loading') { <mt-spinner /> } @case ('error') { <mt-error-msg /> }
+@case ('success') { <mt-data-grid /> } @default {
 <p>Unknown status</p>
 } }
 ```
