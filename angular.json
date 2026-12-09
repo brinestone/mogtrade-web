@@ -46,7 +46,7 @@
               "src/styles.scss"
             ],
             "polyfills": [
-              "src/polyfills.ts"
+              "@angular/localize/init"
             ],
             "server": "src/main.server.ts",
             "outputMode": "server",
