@@ -13,7 +13,6 @@ export class App implements OnInit {
   private readonly themeService = inject(ThemeService);
 
   ngOnInit(): void {
-    this.themeService.applyTheme();
     this.themeService.initSystemThemeListener();
   }
 }
