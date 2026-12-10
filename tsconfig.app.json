@@ -1,19 +1,10 @@
 {
   "extends": "./tsconfig.json",
   "compilerOptions": {
-    "types": [
-      "node"
-    ],
+    "types": ["node"],
     "baseUrl": ".",
-    "paths": {
-      "@app/*": ["src/app/*"]
-    },
     "ignoreDeprecations": "6.0"
   },
-  "include": [
-    "src/**/*.ts"
-  ],
-  "exclude": [
-    "src/**/*.spec.ts"
-  ]
+  "include": ["src/**/*.ts", "libs/ui/**/src/**/*.ts"],
+  "exclude": ["src/**/*.spec.ts"]
 }
