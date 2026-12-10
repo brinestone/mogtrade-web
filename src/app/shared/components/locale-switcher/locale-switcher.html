@@ -1,1 +1,40 @@
-<p>locale-switcher works!</p>
+<button
+  hlmBtn
+  class="cursor-pointer"
+  [hlmDropdownMenuTrigger]="menu"
+  variant="outline"
+  [size]="triggerSize()"
+>
+  <img
+    width="20px"
+    class="aspect-3/2"
+    [src]="currentLocaleInfo().flag"
+    alt="{{ currentLocaleInfo().nativeLabel }}-flag"
+  />
+  @if (size() == 'lg') {
+    <span>{{ currentLocaleInfo().nativeLabel }}</span>
+  }
+</button>
+<ng-template #menu>
+  <hlm-dropdown-menu>
+    <hlm-dropdown-menu-group>
+      @for (option of supportedLocales; track $index) {
+        <button
+          hlmDropdownMenuCheckbox
+          [checked]="option.code == currentLocale()"
+          class="cursor-pointer"
+          (click)="handleLocaleChange(option.code)"
+        >
+          <img
+            width="24px"
+            class="aspect-3/2"
+            [src]="option.flag"
+            alt="{{ option.nativeLabel }}-flag"
+          />
+          <span>{{ option.nativeLabel }}</span>
+          <hlm-dropdown-menu-checkbox-indicator />
+        </button>
+      }
+    </hlm-dropdown-menu-group>
+  </hlm-dropdown-menu>
+</ng-template>

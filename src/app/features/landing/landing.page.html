@@ -3,7 +3,7 @@
     <ul hlmNavigationMenuList>
       @for (item of links; track $index) {
         <li hlmNavigationMenuItem>
-          <button hlmNavigationMenuTrigger>
+          <button class="cursor-pointer" hlmNavigationMenuTrigger>
             <span>{{ item.label }}</span>
           </button>
           @if (item.children) {

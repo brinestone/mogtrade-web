@@ -50,37 +50,37 @@ type NavItem = Omit<NavRoute, 'description' | 'path' | 'icon'> & {
 export class LandingPage {
   protected readonly links: NavItem[] = [
     {
-      label: 'Markets',
+      label: $localize`Markets`,
       // icon: 'lucideCoins',
       children: [
         {
-          label: 'Overview',
+          label: $localize`Overview`,
           path: '/markets/overview',
           icon: 'lucideSquaresIntersect',
-          description: "See what's happening in the market right now",
+          description: $localize`See what's happening in the market right now`,
         },
         {
-          label: 'Popular',
+          label: $localize`Popular`,
           path: '/markets/popular',
           icon: 'lucideChartArea',
-          description: 'Know what the most popular and hot assets are in the current market',
+          description: $localize`Know what the most popular and hot assets are in the current market`,
         },
       ],
     },
     {
-      label: 'Trade',
+      label: $localize`Trade`,
       // icon: 'lucideCandlestickChart',
       children: [
         {
-          label: 'Spot',
+          label: $localize`Spot`,
           path: '/trade?type=spot',
           icon: 'lucideCoins',
-          description: 'Trade spot with advanced tools',
+          description: $localize`Trade spot with advanced tools`,
         },
         {
-          label: 'Demo',
+          label: $localize`Demo`,
           path: '/trade?type=spot&demo=virtual',
-          description: 'Trade using a virtual account to konw how this system works',
+          description: $localize`Trade using a virtual account to know learn`,
           icon: 'lucideGamepad',
         },
       ],
