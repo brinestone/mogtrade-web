@@ -1,1 +1,30 @@
-<p>theme-switcher works!</p>
+<button
+  hlmBtn
+  class="cursor-pointer"
+  [hlmDropdownMenuTrigger]="menu"
+  variant="outline"
+  [size]="triggerSize()"
+>
+  <ng-icon [name]="themeIcon()" />
+  @if (size() == 'lg') {
+    <span>{{ currentThemeOption().label }}</span>
+  }
+</button>
+<ng-template #menu>
+  <hlm-dropdown-menu>
+    <hlm-dropdown-menu-group>
+      @for (option of options; track $index) {
+        <button
+          (click)="handleThemeChange(option.name)"
+          class="cursor-pointer"
+          hlmDropdownMenuCheckbox
+          [checked]="option.name == currentTheme()"
+        >
+          <ng-icon [name]="option.icon" />
+          <span>{{ option.label }}</span>
+          <hlm-dropdown-menu-checkbox-indicator />
+        </button>
+      }
+    </hlm-dropdown-menu-group>
+  </hlm-dropdown-menu>
+</ng-template>

@@ -1,5 +1,5 @@
-import { Injectable, signal, computed, inject, PLATFORM_ID } from '@angular/core';
 import { DOCUMENT, isPlatformBrowser } from '@angular/common';
+import { computed, effect, inject, Injectable, PLATFORM_ID, signal } from '@angular/core';
 
 export type ThemeMode = 'light' | 'dark' | 'system';
 
@@ -20,12 +20,12 @@ export class ThemeService {
     if (mode !== 'system') {
       return mode;
     }
-    
+
     // During prerendering or if matchMedia unavailable, default to light
     if (!this.isBrowser || typeof window === 'undefined') {
       return 'light';
     }
-    
+
     // Check if matchMedia is available and safe to call
     try {
       const matchMedia = window.matchMedia;
@@ -76,23 +76,20 @@ export class ThemeService {
     this.setMode(next);
   }
 
-  // Apply theme to document - call from component's ngOnInit
-  applyTheme(): void {
+  // oxlint-disable-next-line no-unused-private-class-members
+  #applyTheme = effect(() => {
     if (!this.isBrowser) return;
-    
+    const resolved = this.resolvedTheme();
     try {
-      const theme = this.resolvedTheme();
-      this.document.documentElement.classList.toggle('dark', theme === 'dark');
-      this.document.documentElement.setAttribute('data-theme', theme);
-    } catch {
-      // Ignore errors
-    }
-  }
+      this.document.documentElement.classList.toggle('dark', resolved === 'dark');
+      this.document.documentElement.setAttribute('data-theme', resolved);
+    } catch {}
+  });
 
   // Listen for system theme changes (only in real browser)
   initSystemThemeListener(): (() => void) | void {
     if (!this.isBrowser || typeof window === 'undefined' || !window.matchMedia) return;
-    
+
     try {
       const mediaQuery = window.matchMedia(this.MEDIA_QUERY);
       const handler = (e: MediaQueryListEvent) => {
