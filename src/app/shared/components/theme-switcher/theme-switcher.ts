@@ -46,9 +46,9 @@ export class ThemeSwitcher {
     else return 'lucideComputer';
   });
   protected readonly options = [
-    { label: 'Light', icon: 'lucideSun', name: 'light' as ThemeMode },
-    { label: 'Dark', icon: 'lucideMoon', name: 'dark' as ThemeMode },
-    { label: 'System', icon: 'lucideComputer', name: 'system' as ThemeMode },
+    { label: $localize`Light`, icon: 'lucideSun', name: 'light' as ThemeMode },
+    { label: $localize`Dark`, icon: 'lucideMoon', name: 'dark' as ThemeMode },
+    { label: $localize`System`, icon: 'lucideComputer', name: 'system' as ThemeMode },
   ];
   protected readonly currentThemeOption = computed(() => {
     const theme = this.currentTheme();
