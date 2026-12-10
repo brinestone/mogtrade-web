@@ -14,7 +14,7 @@ Use `viewChild` to find the first match. You can query by a template reference v
 import {Component, ElementRef, viewChild} from '@angular/core';
 
 @Component({
-  selector: 'app-search-field',
+  selector: 'mt-search-field',
   template: `<input #inputField type="text" />`,
 })
 export class SearchField {
@@ -46,10 +46,10 @@ import {Component, ElementRef, TemplateRef, viewChild} from '@angular/core';
 import {DatePicker} from './date-picker';
 
 @Component({
-  selector: 'app-empty-state',
+  selector: 'mt-empty-state',
   imports: [DatePicker],
   template: `
-    <app-date-picker />
+    <mt-date-picker />
     <ng-template #emptyTemplate>
       <p>No results</p>
     </ng-template>
@@ -72,11 +72,11 @@ import {Avatar} from './avatar';
 import {User} from './user.model';
 
 @Component({
-  selector: 'app-user-list',
+  selector: 'mt-user-list',
   imports: [Avatar],
   template: `
     @for (user of users(); track user.id) {
-      <app-avatar [user]="user" />
+      <mt-avatar [user]="user" />
     }
   `,
 })
@@ -102,7 +102,7 @@ import {Component, computed, contentChildren} from '@angular/core';
 import {Tab} from './tab';
 
 @Component({
-  selector: 'app-tab-group',
+  selector: 'mt-tab-group',
   template: `
     <div role="tablist">
       @for (title of tabTitles(); track $index) {
@@ -122,13 +122,13 @@ export class TabGroup {
 Usage (the consumer imports both `TabGroup` and `Tab`):
 
 ```html
-<app-tab-group>
-  <app-tab title="Profile">...</app-tab>
-  <app-tab title="Settings">...</app-tab>
-</app-tab-group>
+<mt-tab-group>
+  <mt-tab title="Profile">...</mt-tab>
+  <mt-tab title="Settings">...</mt-tab>
+</mt-tab-group>
 ```
 
-- **String locators**: The template reference variable must be on the projected content, in the parent's template, not in the component's own template. For example, `contentChild<ElementRef>('panelHeader')` in a panel component matches `<app-panel><h2 #panelHeader>Title</h2></app-panel>`.
+- **String locators**: The template reference variable must be on the projected content, in the parent's template, not in the component's own template. For example, `contentChild<ElementRef>('panelHeader')` in a panel component matches `<mt-panel><h2 #panelHeader>Title</h2></mt-panel>`.
 - **`descendants` option**: `contentChild` searches all projected content by default. `contentChildren` only matches direct children of the component's host element in the projected content. Pass `{descendants: true}` to also match items nested inside other elements.
   ```ts
   readonly items = contentChildren(MenuItem, {descendants: true});
@@ -144,14 +144,14 @@ Usage (the consumer imports both `TabGroup` and `Tab`):
 A self-closing `<ng-content />` projects all children into one location.
 
 ```html
-<!-- app-button template -->
+<!-- mt-button template -->
 <button class="btn">
   <ng-content />
 </button>
 ```
 
 ```html
-<app-button>Click Me!</app-button>
+<mt-button>Click Me!</mt-button>
 ```
 
 ### Multi-slot projection
@@ -159,7 +159,7 @@ A self-closing `<ng-content />` projects all children into one location.
 The `select` attribute of `<ng-content>` takes a CSS selector. Prefer attribute selectors (e.g. `[layout-header]`) for slots. An unknown custom element such as `<layout-header>` fails template compilation with a "not a known element" error, unless it is a real component or the parent declares `CUSTOM_ELEMENTS_SCHEMA`.
 
 ```html
-<!-- app-layout template -->
+<!-- mt-layout template -->
 <header>
   <ng-content select="[layout-header]" />
 </header>
@@ -172,11 +172,11 @@ The `select` attribute of `<ng-content>` takes a CSS selector. Prefer attribute 
 ```
 
 ```html
-<app-layout>
+<mt-layout>
   <h1 layout-header>My Website Header</h1>
   <p>Main content goes here.</p>
   <p layout-footer>Copyright Info</p>
-</app-layout>
+</mt-layout>
 ```
 
 ### Fallback content
@@ -184,7 +184,7 @@ The `select` attribute of `<ng-content>` takes a CSS selector. Prefer attribute 
 Since **Angular 18**, content placed inside `<ng-content>` renders when nothing matches the slot.
 
 ```html
-<!-- app-card template -->
+<!-- mt-card template -->
 <div class="card-header">
   <ng-content select="[card-title]">Default Title</ng-content>
 </div>
@@ -202,7 +202,7 @@ import {Component, contentChild, signal, TemplateRef} from '@angular/core';
 import {NgTemplateOutlet} from '@angular/common';
 
 @Component({
-  selector: 'app-expandable',
+  selector: 'mt-expandable',
   imports: [NgTemplateOutlet],
   template: `
     <button (click)="expanded.set(!expanded())">Toggle</button>
@@ -218,11 +218,11 @@ export class Expandable {
 ```
 
 ```html
-<app-expandable>
+<mt-expandable>
   <ng-template>
     <p>Details, only created when expanded.</p>
   </ng-template>
-</app-expandable>
+</mt-expandable>
 ```
 
 ---

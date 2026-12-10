@@ -1,13 +1,19 @@
-import { Component, signal } from '@angular/core';
+import { Component, OnInit, inject } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
-import { LocaleSwitcherComponent } from './shared/components/locale-switcher/locale-switcher';
+import { ThemeService } from './core/theme/theme.service';
+import { HlmToaster } from '@spartan-ng/helm/sonner';
 
 @Component({
-  selector: 'app-root',
-  imports: [RouterOutlet, LocaleSwitcherComponent],
+  selector: 'mt-root',
+  imports: [RouterOutlet, HlmToaster],
   templateUrl: './app.html',
-  styleUrl: './app.scss'
+  styleUrl: './app.scss',
 })
-export class App {
-  protected readonly title = signal('mogtrade');
+export class App implements OnInit {
+  private readonly themeService = inject(ThemeService);
+
+  ngOnInit(): void {
+    this.themeService.applyTheme();
+    this.themeService.initSystemThemeListener();
+  }
 }

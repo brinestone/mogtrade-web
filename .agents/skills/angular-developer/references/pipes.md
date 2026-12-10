@@ -11,7 +11,7 @@ import {Component} from '@angular/core';
 import {DatePipe, CurrencyPipe} from '@angular/common';
 
 @Component({
-  selector: 'app-invoice',
+  selector: 'mt-invoice',
   imports: [DatePipe, CurrencyPipe],
   template: `
     <p>Date: {{ issuedOn | date: 'mediumDate' }}</p>

@@ -64,7 +64,7 @@ Use `HostAttributeToken` with the `inject` function to read static attributes fr
 import {Component, HostAttributeToken, inject} from '@angular/core';
 
 @Component({
-  selector: 'app-btn',
+  selector: 'mt-btn',
   template: `<ng-content />`,
 })
 export class AppButton {
@@ -76,5 +76,5 @@ export class AppButton {
 Usage:
 
 ```html
-<app-btn type="primary">Click Me</app-btn>
+<mt-btn type="primary">Click Me</mt-btn>
 ```

@@ -52,7 +52,7 @@ import {Router} from '@angular/router';
 import {AnalyticsLogger} from './analytics-logger.service';
 
 @Component({
-  selector: 'app-navbar',
+  selector: 'mt-navbar',
   template: `<a href="#" (click)="navigateToDetail($event)">Detail Page</a>`,
 })
 export class Navbar {

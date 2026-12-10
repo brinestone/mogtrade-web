@@ -31,7 +31,7 @@ Organizes related content into expandable/collapsible sections.
 
 ```ts
 @Component({
-  selector: 'app-cmp',
+  selector: 'mt-cmp',
   imports: [AccordionContent, AccordionGroup, AccordionPanel, AccordionTrigger],
   template: `...`,
   styles: [],
@@ -86,7 +86,7 @@ A foundational directive for displaying a list of options. Used for visible sele
 
 ```ts
 @Component({
-  selector: 'app-cmp',
+  selector: 'mt-cmp',
   imports: [Listbox, Option],
   template: `...`,
   styles: [],

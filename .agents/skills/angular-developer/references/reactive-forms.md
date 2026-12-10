@@ -20,7 +20,7 @@ import {Component, inject} from '@angular/core';
 import {ReactiveFormsModule, NonNullableFormBuilder, Validators} from '@angular/forms';
 
 @Component({
-  selector: 'app-profile-editor',
+  selector: 'mt-profile-editor',
   imports: [ReactiveFormsModule],
   templateUrl: './profile-editor.component.html',
 })

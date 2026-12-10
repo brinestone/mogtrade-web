@@ -19,7 +19,7 @@ import {Component} from '@angular/core';
 import {FormsModule} from '@angular/forms';
 
 @Component({
-  selector: 'app-user-form',
+  selector: 'mt-user-form',
   imports: [FormsModule],
   templateUrl: './user-form.component.html',
 })

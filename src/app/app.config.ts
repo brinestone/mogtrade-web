@@ -1,15 +1,15 @@
 import { ApplicationConfig, provideBrowserGlobalErrorListeners } from '@angular/core';
 import { provideRouter } from '@angular/router';
 
-import { routes } from './app.routes';
 import { provideClientHydration } from '@angular/platform-browser';
-import { LocaleService } from './core/i18n/locale.service';
+import { provideSpartanHlm } from '@spartan-ng/helm/utils';
+import { routes } from './app.routes';
 
 export const appConfig: ApplicationConfig = {
   providers: [
     provideBrowserGlobalErrorListeners(),
     provideRouter(routes),
     provideClientHydration(),
-    LocaleService
+    provideSpartanHlm(),
   ]
 };
