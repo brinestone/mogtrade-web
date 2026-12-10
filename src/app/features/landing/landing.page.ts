@@ -80,7 +80,7 @@ export class LandingPage {
         {
           label: $localize`Demo`,
           path: '/trade?type=spot&demo=virtual',
-          description: $localize`Trade using a virtual account to konw how this system works`,
+          description: $localize`Trade using a virtual account to know learn`,
           icon: 'lucideGamepad',
         },
       ],

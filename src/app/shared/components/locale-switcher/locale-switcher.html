@@ -6,11 +6,14 @@
   [size]="triggerSize()"
 >
   <img
-    width="24px"
+    width="20px"
     class="aspect-3/2"
     [src]="currentLocaleInfo().flag"
     alt="{{ currentLocaleInfo().nativeLabel }}-flag"
   />
+  @if (size() == 'lg') {
+    <span>{{ currentLocaleInfo().nativeLabel }}</span>
+  }
 </button>
 <ng-template #menu>
   <hlm-dropdown-menu>
