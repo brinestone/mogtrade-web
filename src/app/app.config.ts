@@ -1,5 +1,5 @@
 import { ApplicationConfig, provideBrowserGlobalErrorListeners } from '@angular/core';
-import { provideRouter } from '@angular/router';
+import { provideRouter, withViewTransitions } from '@angular/router';
 
 import { provideClientHydration } from '@angular/platform-browser';
 import { provideSpartanHlm } from '@spartan-ng/helm/utils';
@@ -10,7 +10,7 @@ import { environment } from 'src/environments/environment';
 export const appConfig: ApplicationConfig = {
   providers: [
     provideBrowserGlobalErrorListeners(),
-    provideRouter(routes),
+    provideRouter(routes, withViewTransitions({ skipInitialTransition: true })),
     provideClientHydration(),
     provideSpartanHlm(),
     provideMogTradeApi(environment.apiOrigin),

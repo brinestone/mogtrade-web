@@ -3,8 +3,8 @@ import { Routes } from '@angular/router';
 export const routes: Routes = [
   {
     path: 'auth',
-    loadComponent: () => import('./features/auth/layout/layout').then((m) => m.Layout),
-    loadChildren: () => import('./features/auth/auth.routes').then((m) => m.authRoutes),
+    loadComponent: () => import('./features/auth').then((m) => m.Layout),
+    loadChildren: () => import('./features/auth').then((m) => m.authRoutes),
   },
   {
     path: '',

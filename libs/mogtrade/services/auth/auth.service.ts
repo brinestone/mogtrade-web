@@ -23,19 +23,15 @@ import type {
 } from 'rxjs';
 
 import {
-  CheckEmailAvailableResponseContent,
-  CredentialSignInResponseContent,
-  RotateAccessTokenResponseContent
+  CheckEmailAvailableResponseContent
 } from '../../schemas';
 import type {
   CheckEmailAvailableParams,
   CheckEmailAvailableResponseContentOutput,
   ConfirmPasswordResetParams,
   CredentialSignInRequestContent,
-  CredentialSignInResponseContentOutput,
   CredentialSignUpRequestContent,
   RequestPasswordResetRequestContent,
-  RotateAccessTokenResponseContentOutput,
   SubmitPasswordResetRequestContent
 } from '../../schemas';
 
@@ -220,38 +216,38 @@ export class AuthService {
 /**
  * Sign in users by obtaining a JWT access token and a refresh token
  */
- credentialSignIn(credentialSignInRequestContent: CredentialSignInRequestContent, options?: HttpClientBodyOptions): Observable<CredentialSignInResponseContentOutput>;
- credentialSignIn(credentialSignInRequestContent: CredentialSignInRequestContent, options?: HttpClientEventOptions): Observable<HttpEvent<CredentialSignInResponseContentOutput>>;
- credentialSignIn(credentialSignInRequestContent: CredentialSignInRequestContent, options?: HttpClientResponseOptions): Observable<AngularHttpResponse<CredentialSignInResponseContentOutput>>;
-  credentialSignIn(
-    credentialSignInRequestContent: CredentialSignInRequestContent, options?: HttpClientObserveOptions): Observable<CredentialSignInResponseContentOutput | HttpEvent<CredentialSignInResponseContentOutput> | AngularHttpResponse<CredentialSignInResponseContentOutput>> {
+ credentialSignIn<TData = void>(credentialSignInRequestContent: CredentialSignInRequestContent, options?: HttpClientBodyOptions): Observable<TData>;
+ credentialSignIn<TData = void>(credentialSignInRequestContent: CredentialSignInRequestContent, options?: HttpClientEventOptions): Observable<HttpEvent<TData>>;
+ credentialSignIn<TData = void>(credentialSignInRequestContent: CredentialSignInRequestContent, options?: HttpClientResponseOptions): Observable<AngularHttpResponse<TData>>;
+  credentialSignIn<TData = void>(
+    credentialSignInRequestContent: CredentialSignInRequestContent, options?: HttpClientObserveOptions): Observable<TData | HttpEvent<TData> | AngularHttpResponse<TData>> {
     if (options?.observe === 'events') {
-      return this.http.post<CredentialSignInResponseContentOutput>(
+      return this.http.post<TData>(
       `/api/v1/auth/login/credential`,
       credentialSignInRequestContent,{
         ...(options as Omit<NonNullable<typeof options>, 'observe'>),
         observe: 'events',
       }
-    ).pipe(map(event => event instanceof AngularHttpResponse ? event.clone({ body: CredentialSignInResponseContent.parse(event.body) }) : event));
+    );
     }
 
     if (options?.observe === 'response') {
-      return this.http.post<CredentialSignInResponseContentOutput>(
+      return this.http.post<TData>(
       `/api/v1/auth/login/credential`,
       credentialSignInRequestContent,{
         ...(options as Omit<NonNullable<typeof options>, 'observe'>),
         observe: 'response',
       }
-    ).pipe(map(response => response.clone({ body: CredentialSignInResponseContent.parse(response.body) })));
+    );
     }
 
-    return this.http.post<CredentialSignInResponseContentOutput>(
+    return this.http.post<TData>(
       `/api/v1/auth/login/credential`,
       credentialSignInRequestContent,{
         ...(options as Omit<NonNullable<typeof options>, 'observe'>),
         observe: 'body',
       }
-    ).pipe(map(data => CredentialSignInResponseContent.parse(data)));
+    );
   }
 /**
  * Validates a password-reset token and redirects to the client-supplied callback URL. Marks the verification token as primed so it can only be used once.
@@ -363,35 +359,35 @@ export class AuthService {
 /**
  * Rotate access token
  */
- rotateAccessToken( options?: HttpClientBodyOptions): Observable<RotateAccessTokenResponseContentOutput>;
- rotateAccessToken( options?: HttpClientEventOptions): Observable<HttpEvent<RotateAccessTokenResponseContentOutput>>;
- rotateAccessToken( options?: HttpClientResponseOptions): Observable<AngularHttpResponse<RotateAccessTokenResponseContentOutput>>;
-  rotateAccessToken(
-     options?: HttpClientObserveOptions): Observable<RotateAccessTokenResponseContentOutput | HttpEvent<RotateAccessTokenResponseContentOutput> | AngularHttpResponse<RotateAccessTokenResponseContentOutput>> {
+ rotateAccessToken<TData = void>( options?: HttpClientBodyOptions): Observable<TData>;
+ rotateAccessToken<TData = void>( options?: HttpClientEventOptions): Observable<HttpEvent<TData>>;
+ rotateAccessToken<TData = void>( options?: HttpClientResponseOptions): Observable<AngularHttpResponse<TData>>;
+  rotateAccessToken<TData = void>(
+     options?: HttpClientObserveOptions): Observable<TData | HttpEvent<TData> | AngularHttpResponse<TData>> {
     if (options?.observe === 'events') {
-      return this.http.get<RotateAccessTokenResponseContentOutput>(
+      return this.http.get<TData>(
       `/api/v1/auth/refresh`,{
         ...(options as Omit<NonNullable<typeof options>, 'observe'>),
         observe: 'events',
       }
-    ).pipe(map(event => event instanceof AngularHttpResponse ? event.clone({ body: RotateAccessTokenResponseContent.parse(event.body) }) : event));
+    );
     }
 
     if (options?.observe === 'response') {
-      return this.http.get<RotateAccessTokenResponseContentOutput>(
+      return this.http.get<TData>(
       `/api/v1/auth/refresh`,{
         ...(options as Omit<NonNullable<typeof options>, 'observe'>),
         observe: 'response',
       }
-    ).pipe(map(response => response.clone({ body: RotateAccessTokenResponseContent.parse(response.body) })));
+    );
     }
 
-    return this.http.get<RotateAccessTokenResponseContentOutput>(
+    return this.http.get<TData>(
       `/api/v1/auth/refresh`,{
         ...(options as Omit<NonNullable<typeof options>, 'observe'>),
         observe: 'body',
       }
-    ).pipe(map(data => RotateAccessTokenResponseContent.parse(data)));
+    );
   }
 /**
  * Create user account using credentials
@@ -432,9 +428,9 @@ export class AuthService {
 };
 
 export type CheckEmailAvailableClientResult = NonNullable<CheckEmailAvailableResponseContentOutput>
-export type CredentialSignInClientResult = NonNullable<CredentialSignInResponseContentOutput>
+export type CredentialSignInClientResult = NonNullable<void>
 export type ConfirmPasswordResetClientResult = NonNullable<void>
 export type RequestPasswordResetClientResult = NonNullable<void>
 export type SubmitPasswordResetClientResult = NonNullable<void>
-export type RotateAccessTokenClientResult = NonNullable<RotateAccessTokenResponseContentOutput>
+export type RotateAccessTokenClientResult = NonNullable<void>
 export type CredentialSignUpClientResult = NonNullable<void>

@@ -11,9 +11,7 @@ export function apiBaseInterceptor(): HttpInterceptorFn {
       const url = new URL(req.url, base);
       const authService = inject(AuthService);
       const deviceId = injectDeviceId();
-      return next(
-        req.clone({ url: url.toString(), withCredentials: req.url.endsWith('/auth/refresh') }),
-      ).pipe(
+      return next(req.clone({ url: url.toString(), withCredentials: true })).pipe(
         catchError((e: HttpErrorResponse) => {
           if (
             e.status == 401 &&

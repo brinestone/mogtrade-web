@@ -4,7 +4,12 @@ export const authRoutes: Routes = [
   {
     title: 'Login to your Mogtrade Account - MogTrade',
     path: 'login',
-    loadChildren: () => import('./login/login.page').then((m) => m.LoginPage),
+    loadComponent: () => import('./login/login.page').then((m) => m.LoginPage),
+  },
+  {
+    title: 'Join us Today - MogTrade',
+    path: 'register',
+    loadComponent: () => import('./register/register.page').then((m) => m.RegisterPage),
   },
   { path: '', pathMatch: 'full', redirectTo: 'login' },
 ];
