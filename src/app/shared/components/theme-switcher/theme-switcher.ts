@@ -1,7 +1,7 @@
 import { Component, computed, inject, input } from '@angular/core';
 import { ThemeMode, ThemeService } from '@app/core/theme/theme.service';
 import { NgIcon, provideIcons } from '@ng-icons/core';
-import { lucideComputer, lucideMoon, lucideSun } from '@ng-icons/lucide';
+import { lucideComputer, lucideMoon, lucideSun, lucideSunMoon } from '@ng-icons/lucide';
 import { BrnButtonConfig, HlmButton } from '@spartan-ng/helm/button';
 import {
   HlmDropdownMenu,
@@ -28,6 +28,7 @@ import {
     provideIcons({
       lucideSun,
       lucideMoon,
+      lucideSunMoon,
       lucideComputer,
     }),
   ],
@@ -41,14 +42,12 @@ export class ThemeSwitcher {
   protected readonly currentTheme = computed(() => this.themeService.mode());
   protected readonly themeIcon = computed(() => {
     const theme = this.themeService.mode();
-    if (theme == 'dark') return 'lucideMoon';
-    else if (theme == 'light') return 'lucideSun';
-    else return 'lucideComputer';
+    return this.options.find(o => o.name == theme)!.icon
   });
   protected readonly options = [
     { label: $localize`Light`, icon: 'lucideSun', name: 'light' as ThemeMode },
     { label: $localize`Dark`, icon: 'lucideMoon', name: 'dark' as ThemeMode },
-    { label: $localize`System`, icon: 'lucideComputer', name: 'system' as ThemeMode },
+    { label: $localize`System`, icon: 'lucideSunMoon', name: 'system' as ThemeMode },
   ];
   protected readonly currentThemeOption = computed(() => {
     const theme = this.currentTheme();

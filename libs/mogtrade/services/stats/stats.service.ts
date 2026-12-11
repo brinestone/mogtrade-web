@@ -23,10 +23,10 @@ import type {
 } from 'rxjs';
 
 import {
-  GetPortfolioResponseContent
+  GetUserStatsResponseContent
 } from '../../schemas';
 import type {
-  GetPortfolioResponseContentOutput
+  GetUserStatsResponseContentOutput
 } from '../../schemas';
 
 import {
@@ -88,38 +88,38 @@ type HttpClientObserveOptions = HttpClientOptions & {
 
 
 @Injectable()
-export class PortfolioService {
+export class StatsService {
   private readonly http = inject(HttpClient);
- getPortfolio( options?: HttpClientBodyOptions): Observable<GetPortfolioResponseContentOutput>;
- getPortfolio( options?: HttpClientEventOptions): Observable<HttpEvent<GetPortfolioResponseContentOutput>>;
- getPortfolio( options?: HttpClientResponseOptions): Observable<AngularHttpResponse<GetPortfolioResponseContentOutput>>;
-  getPortfolio(
-     options?: HttpClientObserveOptions): Observable<GetPortfolioResponseContentOutput | HttpEvent<GetPortfolioResponseContentOutput> | AngularHttpResponse<GetPortfolioResponseContentOutput>> {
+ getUserStats( options?: HttpClientBodyOptions): Observable<GetUserStatsResponseContentOutput>;
+ getUserStats( options?: HttpClientEventOptions): Observable<HttpEvent<GetUserStatsResponseContentOutput>>;
+ getUserStats( options?: HttpClientResponseOptions): Observable<AngularHttpResponse<GetUserStatsResponseContentOutput>>;
+  getUserStats(
+     options?: HttpClientObserveOptions): Observable<GetUserStatsResponseContentOutput | HttpEvent<GetUserStatsResponseContentOutput> | AngularHttpResponse<GetUserStatsResponseContentOutput>> {
     if (options?.observe === 'events') {
-      return this.http.get<GetPortfolioResponseContentOutput>(
-      `/api/v1/portfolio`,{
+      return this.http.get<GetUserStatsResponseContentOutput>(
+      `/api/v1/stats/users`,{
         ...(options as Omit<NonNullable<typeof options>, 'observe'>),
         observe: 'events',
       }
-    ).pipe(map(event => event instanceof AngularHttpResponse ? event.clone({ body: GetPortfolioResponseContent.parse(event.body) }) : event));
+    ).pipe(map(event => event instanceof AngularHttpResponse ? event.clone({ body: GetUserStatsResponseContent.parse(event.body) }) : event));
     }
 
     if (options?.observe === 'response') {
-      return this.http.get<GetPortfolioResponseContentOutput>(
-      `/api/v1/portfolio`,{
+      return this.http.get<GetUserStatsResponseContentOutput>(
+      `/api/v1/stats/users`,{
         ...(options as Omit<NonNullable<typeof options>, 'observe'>),
         observe: 'response',
       }
-    ).pipe(map(response => response.clone({ body: GetPortfolioResponseContent.parse(response.body) })));
+    ).pipe(map(response => response.clone({ body: GetUserStatsResponseContent.parse(response.body) })));
     }
 
-    return this.http.get<GetPortfolioResponseContentOutput>(
-      `/api/v1/portfolio`,{
+    return this.http.get<GetUserStatsResponseContentOutput>(
+      `/api/v1/stats/users`,{
         ...(options as Omit<NonNullable<typeof options>, 'observe'>),
         observe: 'body',
       }
-    ).pipe(map(data => GetPortfolioResponseContent.parse(data)));
+    ).pipe(map(data => GetUserStatsResponseContent.parse(data)));
   }
 };
 
-export type GetPortfolioClientResult = NonNullable<GetPortfolioResponseContentOutput>
+export type GetUserStatsClientResult = NonNullable<GetUserStatsResponseContentOutput>
