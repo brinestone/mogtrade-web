@@ -38,6 +38,9 @@ importers:
       '@angular/ssr':
         specifier: ^22.0.7
         version: 22.3.0(979ed1c82685d5ecc8339cd44bb44cf7)
+      '@fingerprintjs/fingerprintjs':
+        specifier: ^5.3.0
+        version: 5.3.0
       '@ng-icons/core':
         specifier: ^36.2.0
         version: 36.2.0(@angular-devkit/schematics@22.3.0(chokidar@6.0.0))(@angular/common@22.3.2(@angular/core@22.3.2(@angular/compiler@22.3.2)(rxjs@7.8.2)(zone.js@0.16.3))(rxjs@7.8.2))(@angular/core@22.3.2(@angular/compiler@22.3.2)(rxjs@7.8.2)(zone.js@0.16.3))(@schematics/angular@22.3.0(chokidar@6.0.0))(rxjs@7.8.2)
@@ -1220,6 +1223,9 @@ packages:
     peerDependenciesMeta:
       '@noble/hashes':
         optional: true
+
+  '@fingerprintjs/fingerprintjs@5.3.0':
+    resolution: {integrity: sha512-goxeuSCF/LR8E/lcsCh/YTjhlFW7AOhj4A9RQ5GHpBOKwkX/OG3z8mY5ADR1xGVRB5bSEJB66WNh5eBwehx2nQ==}
 
   '@harperfast/extended-iterable@1.0.5':
     resolution: {integrity: sha512-4ScXlphaKEa49RpHmqwATq9QI9aUTdWVYDlJkzxhsD7ShJP+pHCYLznMO9n/wREY8jPjRZ59wLJY6HM5yB5Gkw==}
@@ -6471,6 +6477,8 @@ snapshots:
       levn: 0.4.1
 
   '@exodus/bytes@1.16.0': {}
+
+  '@fingerprintjs/fingerprintjs@5.3.0': {}
 
   '@harperfast/extended-iterable@1.0.5':
     optional: true

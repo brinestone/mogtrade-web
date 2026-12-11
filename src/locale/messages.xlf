@@ -2,25 +2,130 @@
 <xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
   <file source-language="en-US" datatype="plaintext" original="ng2.template">
     <body>
-      <trans-unit id="app.skipToContent" datatype="html">
-        <source>Skip to main content</source>
+      <trans-unit id="txt.login" datatype="html">
+        <source>Login</source>
         <context-group purpose="location">
-          <context context-type="sourcefile">src/app/app.html</context>
-          <context context-type="linenumber">1,2</context>
+          <context context-type="sourcefile">src/app/features/landing/landing.page.html</context>
+          <context context-type="linenumber">44,45</context>
         </context-group>
       </trans-unit>
-      <trans-unit id="app.title" datatype="html">
-        <source>MogTrade</source>
+      <trans-unit id="2337344819945233445" datatype="html">
+        <source>users are with us</source>
         <context-group purpose="location">
-          <context context-type="sourcefile">src/app/app.html</context>
-          <context context-type="linenumber">4,5</context>
+          <context context-type="sourcefile">src/app/features/landing/landing.page.html</context>
+          <context context-type="linenumber">61,62</context>
         </context-group>
       </trans-unit>
-      <trans-unit id="app.footer.copyright" datatype="html">
-        <source>© 2024 MogTrade. All rights reserved.</source>
+      <trans-unit id="6158466099233859303" datatype="html">
+        <source>Join them today</source>
         <context-group purpose="location">
-          <context context-type="sourcefile">src/app/app.html</context>
-          <context context-type="linenumber">16,17</context>
+          <context context-type="sourcefile">src/app/features/landing/landing.page.html</context>
+          <context context-type="linenumber">62,63</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="5773221716716020508" datatype="html">
+        <source>The World&apos;s Leading Multi-asset Exchange platform</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/landing/landing.page.html</context>
+          <context context-type="linenumber">64,65</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="txt.register" datatype="html">
+        <source>Sign up</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/landing/landing.page.html</context>
+          <context context-type="linenumber">69,72</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="7307236732616849044" datatype="html">
+        <source>Markets</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/landing/landing.page.ts</context>
+          <context context-type="linenumber">66</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="2614607010577950577" datatype="html">
+        <source>Overview</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/landing/landing.page.ts</context>
+          <context context-type="linenumber">70</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="5423917656878287707" datatype="html">
+        <source>See what&apos;s happening in the market right now</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/landing/landing.page.ts</context>
+          <context context-type="linenumber">73</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="7375243393535212946" datatype="html">
+        <source>Popular</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/landing/landing.page.ts</context>
+          <context context-type="linenumber">76</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="7906050020644191028" datatype="html">
+        <source>Know what the most popular and hot assets are in the current market</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/landing/landing.page.ts</context>
+          <context context-type="linenumber">79</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="2449053007992263895" datatype="html">
+        <source>Trade</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/landing/landing.page.ts</context>
+          <context context-type="linenumber">84</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="2029717048910432760" datatype="html">
+        <source>Spot</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/landing/landing.page.ts</context>
+          <context context-type="linenumber">88</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="1985256698218517457" datatype="html">
+        <source>Trade spot with advanced tools</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/landing/landing.page.ts</context>
+          <context context-type="linenumber">91</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="5886792202999625261" datatype="html">
+        <source>Demo</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/landing/landing.page.ts</context>
+          <context context-type="linenumber">94</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="915878714748166051" datatype="html">
+        <source>Trade using a virtual account to know learn</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/landing/landing.page.ts</context>
+          <context context-type="linenumber">96</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="413116577994876478" datatype="html">
+        <source>Light</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shared/components/theme-switcher/theme-switcher.ts</context>
+          <context context-type="linenumber">48</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="3892161059518616136" datatype="html">
+        <source>Dark</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shared/components/theme-switcher/theme-switcher.ts</context>
+          <context context-type="linenumber">49</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="29832309535656200" datatype="html">
+        <source>System</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shared/components/theme-switcher/theme-switcher.ts</context>
+          <context context-type="linenumber">50</context>
         </context-group>
       </trans-unit>
     </body>

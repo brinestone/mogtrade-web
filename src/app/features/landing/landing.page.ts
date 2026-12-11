@@ -1,6 +1,9 @@
-import { Component } from '@angular/core';
+import { DecimalPipe } from '@angular/common';
+import { Component, computed, inject } from '@angular/core';
+import { rxResource } from '@angular/core/rxjs-interop';
 import { RouterLink, RouterLinkActive } from '@angular/router';
 import { LocaleSwitcher, ThemeSwitcher } from '@app/shared/components';
+import { StatsService } from '@mogtrade/sdk/services';
 import { NgIcon, provideIcons } from '@ng-icons/core';
 import {
   lucideCandlestickChart,
@@ -12,6 +15,7 @@ import {
 } from '@ng-icons/lucide';
 import { HlmButton } from '@spartan-ng/helm/button';
 import { HlmNavigationMenuImports } from '@spartan-ng/helm/navigation-menu';
+import { HlmSkeleton } from '@spartan-ng/helm/skeleton';
 
 type NavRoute = {
   label: string;
@@ -32,6 +36,8 @@ type NavItem = Omit<NavRoute, 'description' | 'path' | 'icon'> & {
     NgIcon,
     ThemeSwitcher,
     LocaleSwitcher,
+    HlmSkeleton,
+    DecimalPipe,
   ],
   viewProviders: [
     provideIcons({
@@ -48,6 +54,13 @@ type NavItem = Omit<NavRoute, 'description' | 'path' | 'icon'> & {
   templateUrl: './landing.page.html',
 })
 export class LandingPage {
+  private readonly statsService = inject(StatsService);
+  protected readonly userStats = rxResource({
+    stream: () => this.statsService.getUserStats(),
+  });
+  protected readonly verifiedUsers = computed(
+    () => this.userStats.value()?.totalVerifiedUsers ?? 0,
+  );
   protected readonly links: NavItem[] = [
     {
       label: $localize`Markets`,
