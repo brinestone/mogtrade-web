@@ -4,6 +4,7 @@
   "scripts": {
     "ng": "ng",
     "start": "ng serve",
+    "intl": "ng extract-i18n",
     "build": "ng build",
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
@@ -27,6 +28,10 @@
     "@ng-icons/core": "^36.2.0",
     "@ng-icons/lucide": "^36.2.0",
     "@ng-icons/remixicon": "^36.2.0",
+    "@ngxs/logger-plugin": "^22.0.0",
+    "@ngxs/router-plugin": "^22.0.0",
+    "@ngxs/storage-plugin": "^22.0.0",
+    "@ngxs/store": "^22.0.0",
     "@spartan-ng/brain": "^1.11.3",
     "class-variance-authority": "^0.7.0",
     "cn": "^0.5.2",

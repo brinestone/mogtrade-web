@@ -23,7 +23,8 @@ import type {
 } from 'rxjs';
 
 import {
-  CheckEmailAvailableResponseContent
+  CheckEmailAvailableResponseContent,
+  User
 } from '../../schemas';
 import type {
   CheckEmailAvailableParams,
@@ -32,7 +33,8 @@ import type {
   CredentialSignInRequestContent,
   CredentialSignUpRequestContent,
   RequestPasswordResetRequestContent,
-  SubmitPasswordResetRequestContent
+  SubmitPasswordResetRequestContent,
+  UserOutput
 } from '../../schemas';
 
 import {
@@ -425,6 +427,39 @@ export class AuthService {
       }
     );
   }
+/**
+ * Get current user information
+ */
+ getMe( options?: HttpClientBodyOptions): Observable<UserOutput>;
+ getMe( options?: HttpClientEventOptions): Observable<HttpEvent<UserOutput>>;
+ getMe( options?: HttpClientResponseOptions): Observable<AngularHttpResponse<UserOutput>>;
+  getMe(
+     options?: HttpClientObserveOptions): Observable<UserOutput | HttpEvent<UserOutput> | AngularHttpResponse<UserOutput>> {
+    if (options?.observe === 'events') {
+      return this.http.get<UserOutput>(
+      `/api/v1/me`,{
+        ...(options as Omit<NonNullable<typeof options>, 'observe'>),
+        observe: 'events',
+      }
+    ).pipe(map(event => event instanceof AngularHttpResponse ? event.clone({ body: User.parse(event.body) }) : event));
+    }
+
+    if (options?.observe === 'response') {
+      return this.http.get<UserOutput>(
+      `/api/v1/me`,{
+        ...(options as Omit<NonNullable<typeof options>, 'observe'>),
+        observe: 'response',
+      }
+    ).pipe(map(response => response.clone({ body: User.parse(response.body) })));
+    }
+
+    return this.http.get<UserOutput>(
+      `/api/v1/me`,{
+        ...(options as Omit<NonNullable<typeof options>, 'observe'>),
+        observe: 'body',
+      }
+    ).pipe(map(data => User.parse(data)));
+  }
 };
 
 export type CheckEmailAvailableClientResult = NonNullable<CheckEmailAvailableResponseContentOutput>
@@ -434,3 +469,4 @@ export type RequestPasswordResetClientResult = NonNullable<void>
 export type SubmitPasswordResetClientResult = NonNullable<void>
 export type RotateAccessTokenClientResult = NonNullable<void>
 export type CredentialSignUpClientResult = NonNullable<void>
+export type GetMeClientResult = NonNullable<UserOutput>

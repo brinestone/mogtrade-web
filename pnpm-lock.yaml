@@ -50,6 +50,18 @@ importers:
       '@ng-icons/remixicon':
         specifier: ^36.2.0
         version: 36.2.0(@ng-icons/core@36.2.0(@angular-devkit/schematics@22.3.0(chokidar@6.0.0))(@angular/common@22.3.2(@angular/core@22.3.2(@angular/compiler@22.3.2)(rxjs@7.8.2)(zone.js@0.16.3))(rxjs@7.8.2))(@angular/core@22.3.2(@angular/compiler@22.3.2)(rxjs@7.8.2)(zone.js@0.16.3))(@schematics/angular@22.3.0(chokidar@6.0.0))(rxjs@7.8.2))
+      '@ngxs/logger-plugin':
+        specifier: ^22.0.0
+        version: 22.0.0(@angular/core@22.3.2(@angular/compiler@22.3.2)(rxjs@7.8.2)(zone.js@0.16.3))(@ngxs/store@22.0.0(@angular/core@22.3.2(@angular/compiler@22.3.2)(rxjs@7.8.2)(zone.js@0.16.3))(rxjs@7.8.2))(rxjs@7.8.2)
+      '@ngxs/router-plugin':
+        specifier: ^22.0.0
+        version: 22.0.0(@angular/core@22.3.2(@angular/compiler@22.3.2)(rxjs@7.8.2)(zone.js@0.16.3))(@angular/router@22.3.2(@angular/common@22.3.2(@angular/core@22.3.2(@angular/compiler@22.3.2)(rxjs@7.8.2)(zone.js@0.16.3))(rxjs@7.8.2))(@angular/core@22.3.2(@angular/compiler@22.3.2)(rxjs@7.8.2)(zone.js@0.16.3))(@angular/platform-browser@22.3.2(@angular/common@22.3.2(@angular/core@22.3.2(@angular/compiler@22.3.2)(rxjs@7.8.2)(zone.js@0.16.3))(rxjs@7.8.2))(@angular/core@22.3.2(@angular/compiler@22.3.2)(rxjs@7.8.2)(zone.js@0.16.3)))(rxjs@7.8.2))(@ngxs/store@22.0.0(@angular/core@22.3.2(@angular/compiler@22.3.2)(rxjs@7.8.2)(zone.js@0.16.3))(rxjs@7.8.2))(rxjs@7.8.2)
+      '@ngxs/storage-plugin':
+        specifier: ^22.0.0
+        version: 22.0.0(@angular/core@22.3.2(@angular/compiler@22.3.2)(rxjs@7.8.2)(zone.js@0.16.3))(@ngxs/store@22.0.0(@angular/core@22.3.2(@angular/compiler@22.3.2)(rxjs@7.8.2)(zone.js@0.16.3))(rxjs@7.8.2))(rxjs@7.8.2)(ts-morph@25.0.1)
+      '@ngxs/store':
+        specifier: ^22.0.0
+        version: 22.0.0(@angular/core@22.3.2(@angular/compiler@22.3.2)(rxjs@7.8.2)(zone.js@0.16.3))(rxjs@7.8.2)
       '@spartan-ng/brain':
         specifier: ^1.11.3
         version: 1.11.3(1730a0d42863bd498b1f0d174a3bdce7)
@@ -1665,6 +1677,35 @@ packages:
     resolution: {integrity: sha512-QWc3u4IOQOkIEpOyBUSKRtQ1xOLk8H0yUMHQJR7vLn5G7YV6JE4dPecqyA4Lho9kyuj/pj01AzNkDj4TaexzUg==}
     peerDependencies:
       '@ng-icons/core': ^36.2.0
+
+  '@ngxs/logger-plugin@22.0.0':
+    resolution: {integrity: sha512-yLErSIZKStJdvcyjiP7NudxfRGrGMKYZUJNa5/HF9/0ooB4OxLfNW4J3lZKHo3UjLo0YDHpQ8BSYoEBmJwRipQ==}
+    peerDependencies:
+      '@angular/core': '>=22.0.0 <23.0.0'
+      '@ngxs/store': ^22.0.0 || ^22.0.0-dev
+      rxjs: '>=7.0.0'
+
+  '@ngxs/router-plugin@22.0.0':
+    resolution: {integrity: sha512-QK5H7XhtJFuBp4TSl+juQASE1ClnJnyrcPiz68dZOC37ugPWNHfdO5ul6PbXzKEPXLMt+0wY10p5Bl0e18W0nw==}
+    peerDependencies:
+      '@angular/core': '>=22.0.0 <23.0.0'
+      '@angular/router': '>=22.0.0 <23.0.0'
+      '@ngxs/store': ^22.0.0 || ^22.0.0-dev
+      rxjs: '>=7.0.0'
+
+  '@ngxs/storage-plugin@22.0.0':
+    resolution: {integrity: sha512-tYKKlV1R57XRbHGE4Mmay48chbDHjCXvV/dbMXLex4uXybb0CJBqKQyFMRq6ZymND+AkCMeEFTBiPLEq7IOY8Q==}
+    peerDependencies:
+      '@angular/core': '>=22.0.0 <23.0.0'
+      '@ngxs/store': ^22.0.0 || ^22.0.0-dev
+      rxjs: '>=7.0.0'
+      ts-morph: '>=21.0.0'
+
+  '@ngxs/store@22.0.0':
+    resolution: {integrity: sha512-RJyEaFAE4lwAvseuNC9sHqXw9K3z4k0i46BeDGmy2oLurrrGdkT39RyGfNN9BlpFkjmTWtXTuB6A+heOffiBVg==}
+    peerDependencies:
+      '@angular/core': '>=22.0.0 <23.0.0'
+      rxjs: '>=7.0.0'
 
   '@nodelib/fs.scandir@2.1.5':
     resolution: {integrity: sha512-vq24Bq3ym5HEQm2NKCr3yXDwjc7vTsEThRDnkp2DK9p1uqLR+DHurm/NOTo0KG7HYHU7eppKZj3MyqYuMBf62g==}
@@ -6831,6 +6872,35 @@ snapshots:
   '@ng-icons/remixicon@36.2.0(@ng-icons/core@36.2.0(@angular-devkit/schematics@22.3.0(chokidar@6.0.0))(@angular/common@22.3.2(@angular/core@22.3.2(@angular/compiler@22.3.2)(rxjs@7.8.2)(zone.js@0.16.3))(rxjs@7.8.2))(@angular/core@22.3.2(@angular/compiler@22.3.2)(rxjs@7.8.2)(zone.js@0.16.3))(@schematics/angular@22.3.0(chokidar@6.0.0))(rxjs@7.8.2))':
     dependencies:
       '@ng-icons/core': 36.2.0(@angular-devkit/schematics@22.3.0(chokidar@6.0.0))(@angular/common@22.3.2(@angular/core@22.3.2(@angular/compiler@22.3.2)(rxjs@7.8.2)(zone.js@0.16.3))(rxjs@7.8.2))(@angular/core@22.3.2(@angular/compiler@22.3.2)(rxjs@7.8.2)(zone.js@0.16.3))(@schematics/angular@22.3.0(chokidar@6.0.0))(rxjs@7.8.2)
+      tslib: 2.9.1
+
+  '@ngxs/logger-plugin@22.0.0(@angular/core@22.3.2(@angular/compiler@22.3.2)(rxjs@7.8.2)(zone.js@0.16.3))(@ngxs/store@22.0.0(@angular/core@22.3.2(@angular/compiler@22.3.2)(rxjs@7.8.2)(zone.js@0.16.3))(rxjs@7.8.2))(rxjs@7.8.2)':
+    dependencies:
+      '@angular/core': 22.3.2(@angular/compiler@22.3.2)(rxjs@7.8.2)(zone.js@0.16.3)
+      '@ngxs/store': 22.0.0(@angular/core@22.3.2(@angular/compiler@22.3.2)(rxjs@7.8.2)(zone.js@0.16.3))(rxjs@7.8.2)
+      rxjs: 7.8.2
+      tslib: 2.9.1
+
+  '@ngxs/router-plugin@22.0.0(@angular/core@22.3.2(@angular/compiler@22.3.2)(rxjs@7.8.2)(zone.js@0.16.3))(@angular/router@22.3.2(@angular/common@22.3.2(@angular/core@22.3.2(@angular/compiler@22.3.2)(rxjs@7.8.2)(zone.js@0.16.3))(rxjs@7.8.2))(@angular/core@22.3.2(@angular/compiler@22.3.2)(rxjs@7.8.2)(zone.js@0.16.3))(@angular/platform-browser@22.3.2(@angular/common@22.3.2(@angular/core@22.3.2(@angular/compiler@22.3.2)(rxjs@7.8.2)(zone.js@0.16.3))(rxjs@7.8.2))(@angular/core@22.3.2(@angular/compiler@22.3.2)(rxjs@7.8.2)(zone.js@0.16.3)))(rxjs@7.8.2))(@ngxs/store@22.0.0(@angular/core@22.3.2(@angular/compiler@22.3.2)(rxjs@7.8.2)(zone.js@0.16.3))(rxjs@7.8.2))(rxjs@7.8.2)':
+    dependencies:
+      '@angular/core': 22.3.2(@angular/compiler@22.3.2)(rxjs@7.8.2)(zone.js@0.16.3)
+      '@angular/router': 22.3.2(@angular/common@22.3.2(@angular/core@22.3.2(@angular/compiler@22.3.2)(rxjs@7.8.2)(zone.js@0.16.3))(rxjs@7.8.2))(@angular/core@22.3.2(@angular/compiler@22.3.2)(rxjs@7.8.2)(zone.js@0.16.3))(@angular/platform-browser@22.3.2(@angular/common@22.3.2(@angular/core@22.3.2(@angular/compiler@22.3.2)(rxjs@7.8.2)(zone.js@0.16.3))(rxjs@7.8.2))(@angular/core@22.3.2(@angular/compiler@22.3.2)(rxjs@7.8.2)(zone.js@0.16.3)))(rxjs@7.8.2)
+      '@ngxs/store': 22.0.0(@angular/core@22.3.2(@angular/compiler@22.3.2)(rxjs@7.8.2)(zone.js@0.16.3))(rxjs@7.8.2)
+      rxjs: 7.8.2
+      tslib: 2.9.1
+
+  '@ngxs/storage-plugin@22.0.0(@angular/core@22.3.2(@angular/compiler@22.3.2)(rxjs@7.8.2)(zone.js@0.16.3))(@ngxs/store@22.0.0(@angular/core@22.3.2(@angular/compiler@22.3.2)(rxjs@7.8.2)(zone.js@0.16.3))(rxjs@7.8.2))(rxjs@7.8.2)(ts-morph@25.0.1)':
+    dependencies:
+      '@angular/core': 22.3.2(@angular/compiler@22.3.2)(rxjs@7.8.2)(zone.js@0.16.3)
+      '@ngxs/store': 22.0.0(@angular/core@22.3.2(@angular/compiler@22.3.2)(rxjs@7.8.2)(zone.js@0.16.3))(rxjs@7.8.2)
+      rxjs: 7.8.2
+      ts-morph: 25.0.1
+      tslib: 2.9.1
+
+  '@ngxs/store@22.0.0(@angular/core@22.3.2(@angular/compiler@22.3.2)(rxjs@7.8.2)(zone.js@0.16.3))(rxjs@7.8.2)':
+    dependencies:
+      '@angular/core': 22.3.2(@angular/compiler@22.3.2)(rxjs@7.8.2)(zone.js@0.16.3)
+      rxjs: 7.8.2
       tslib: 2.9.1
 
   '@nodelib/fs.scandir@2.1.5':

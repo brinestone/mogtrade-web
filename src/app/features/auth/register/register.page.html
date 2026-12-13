@@ -1,1 +1,125 @@
-<p>register works!</p>
+<hlm-card-header>
+  <h3 hlmCardTitle i18n class="font-bold text-2xl">Welcome to MogTrade</h3>
+  <div hlmCardAction>
+    <a queryParamsHandling="preserve" i18n routerLink="../login" hlmBtn variant="ghost">Sign in</a>
+  </div>
+</hlm-card-header>
+
+<div hlmCardContent>
+  @defer (when formModel().errors().length > 0) {
+    <div hlmAlert variant="destructive" class="mb-3">
+      <ng-icon name="lucideCircleAlert" />
+      <h4 hlmAlertTitle i18n>Submission Error</h4>
+      <div hlmAlertDescription>
+        @for (err of formModel().errors(); track err) {
+          <p>{{ err.message }}</p>
+        }
+      </div>
+    </div>
+  }
+  <form [formRoot]="formModel" id="form-register">
+    <div hlmFieldGroup>
+      <div hlmField>
+        <label hlmFieldLabel for="name" i18n>Names</label>
+        <input
+          autocomplete="name"
+          [formField]="formModel.name"
+          hlmInput
+          placeholder="John Doe"
+          id="name"
+        />
+        @if (formModel.name().invalid() && formModel.name().touched()) {
+          @for (err of formModel.name().errors(); track err) {
+            <hlm-field-error>{{ err.message }}</hlm-field-error>
+          }
+        }
+      </div>
+      <div hlmField>
+        <label hlmFieldLabel for="email" i18n>Email address</label>
+        <input
+          autocomplete="username"
+          [formField]="formModel.email"
+          hlmInput
+          placeholder="john@example.com"
+          id="email"
+        />
+        @if (formModel.email().invalid() && formModel.email().touched()) {
+          @for (err of formModel.email().errors(); track err) {
+            <hlm-field-error>{{ err.message }}</hlm-field-error>
+          }
+        }
+      </div>
+      <div hlmField>
+        <label hlmFieldLabel for="password" i18n>Password</label>
+        <input
+          type="password"
+          [formField]="formModel.password"
+          autocomplete="new-password"
+          hlmInput
+          id="password"
+        />
+        @if (formModel.password().invalid() && formModel.password().touched()) {
+          @for (err of formModel.password().errors(); track err) {
+            <hlm-field-error>{{ err.message }}</hlm-field-error>
+          }
+        }
+      </div>
+      <div hlmField>
+        <label hlmFieldLabel for="confirm-password" i18n>Confirm Password</label>
+        <input
+          type="password"
+          autocomplete="new-password"
+          [formField]="formModel.confirmPassword"
+          hlmInput
+          id="confirm-password"
+        />
+        @if (formModel.confirmPassword().invalid() && formModel.confirmPassword().touched()) {
+          @for (err of formModel.confirmPassword().errors(); track err) {
+            <hlm-field-error>{{ err.message }}</hlm-field-error>
+          }
+        }
+      </div>
+      <div hlmField orientation="horizontal">
+        <hlm-checkbox [formField]="formModel.consent" inputId="consent" />
+        <label hlmFieldLabel for="consent" i18n
+          >I agree to MogTrade's
+          <a routerLink="/legal" class="text-accent">Terms and conditions</a></label
+        >
+      </div>
+    </div>
+  </form>
+</div>
+<hlm-card-footer class="flex-col gap-y-3">
+  <button
+    [disabled]="formModel().invalid() || signingUp()"
+    hlmBtn
+    size="lg"
+    class="w-full cursor-pointer"
+    variant="accent"
+    type="submit"
+    form="form-register"
+  >
+    @if (formModel().submitting()) {
+      <hlm-spinner icon="lucideLoader" />
+    }
+    <span i18n>Register</span>
+  </button>
+  <div hlmMarker variant="separator">
+    <span hlmMarkerContent i18n>or continue with</span>
+  </div>
+  @for (provider of oauthProviders; track $index) {
+    <button
+      (click)="provider.handler()"
+      hlmBtn
+      variant="outline"
+      type="button"
+      size="lg"
+      [disabled]="signingUp()"
+      class="w-full cursor-pointer relative"
+    >
+      <ng-icon [name]="provider.icon" />
+      <span>{{ provider.label }}</span>
+      <!-- <span class="rounded-md absolute z-10 bottom-full translate-y-1/2 left-3/5 translate-x-1/2 pointer-events-none bg-accent text-accent-foreground p-1">Last used</span> -->
+    </button>
+  }
+</hlm-card-footer>
