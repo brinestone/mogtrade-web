@@ -1,1 +1,102 @@
-<p>login works!</p>
+<hlm-card-header>
+  <h3 hlmCardTitle i18n class="font-bold text-2xl">
+    Welcome back to<br />
+    <span class="text-accent">MogTrade</span>
+  </h3>
+  <div hlmCardAction>
+    <a
+      i18n
+      class="font-medium"
+      queryParamsHandling="preserve"
+      routerLink="../register"
+      hlmBtn
+      variant="ghost"
+      size="lg"
+      >Sign up</a
+    >
+  </div>
+</hlm-card-header>
+<div hlmCardContent>
+  @defer (when formModel().errors().length > 0) {
+    @if (formModel().errors().length > 0) {
+      <div hlmAlert variant="destructive" class="mb-3">
+        <ng-icon name="lucideCircleAlert" />
+        <h4 hlmAlertTitle i18n>Submission Error</h4>
+        <div hlmAlertDescription>
+          @for (err of formModel().errors(); track err) {
+            <p>{{ err.message }}</p>
+          }
+        </div>
+      </div>
+    }
+  }
+  <form [formRoot]="formModel" id="form-login">
+    <div hlmFieldGroup>
+      <div hlmField>
+        <label hlmFieldLabel for="email" i18n>Email</label>
+        <input
+          autocomplete="username"
+          [formField]="formModel.email"
+          hlmInput
+          placeholder="john@example.com"
+          id="email"
+        />
+        @if (formModel.email().invalid() && formModel.email().touched()) {
+          @for (err of formModel.email().errors(); track err) {
+            <hlm-field-error>{{ err.message }}</hlm-field-error>
+          }
+        }
+      </div>
+      <div hlmField>
+        <label hlmFieldLabel for="password" i18n>Password</label>
+        <input
+          autocomplete="current-password"
+          [formField]="formModel.password"
+          hlmInput
+          type="password"
+          id="password"
+        />
+        @if (formModel.password().invalid() && formModel.password().touched()) {
+          @for (err of formModel.password().errors(); track err) {
+            <hlm-field-error>{{ err.message }}</hlm-field-error>
+          }
+        }
+      </div>
+    </div>
+  </form>
+</div>
+<hlm-card-footer class="flex-col gap-y-3">
+  <button
+    [disabled]="formModel().invalid() || signingIn()"
+    hlmBtn
+    size="lg"
+    class="w-full cursor-pointer"
+    variant="accent"
+    type="submit"
+    form="form-login"
+  >
+    @if (formModel().submitting()) {
+      <hlm-spinner icon="lucideLoader" />
+    }
+    <span i18n>Sign in</span>
+  </button>
+  <div hlmMarker variant="separator">
+    <span hlmMarkerContent i18n>or continue with</span>
+  </div>
+  @for (provider of oauthProviders; track $index) {
+    <button
+      (click)="provider.handler()"
+      hlmBtn
+      variant="outline"
+      type="button"
+      size="lg"
+      class="w-full cursor-pointer relative"
+    >
+      @if (oauthSignInProvider() == provider.name && oauthSigningIn()) {
+        <hlm-spinner icon="lucideLoader" />
+      }
+      <ng-icon [name]="provider.icon" />
+      <span>{{ provider.label }}</span>
+    </button>
+  }
+</hlm-card-footer>

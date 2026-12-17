@@ -1,5 +1,7 @@
 <hlm-card-header>
-  <h3 hlmCardTitle i18n class="font-bold text-2xl">Welcome to MogTrade</h3>
+  <h3 hlmCardTitle i18n class="font-bold text-2xl">
+    Welcome to <span class="text-accent">MogTrade</span>
+  </h3>
   <div hlmCardAction>
     <a queryParamsHandling="preserve" i18n routerLink="../login" hlmBtn variant="ghost">Sign in</a>
   </div>
@@ -7,15 +9,17 @@
 
 <div hlmCardContent>
   @defer (when formModel().errors().length > 0) {
-    <div hlmAlert variant="destructive" class="mb-3">
-      <ng-icon name="lucideCircleAlert" />
-      <h4 hlmAlertTitle i18n>Submission Error</h4>
-      <div hlmAlertDescription>
-        @for (err of formModel().errors(); track err) {
-          <p>{{ err.message }}</p>
-        }
+    @if (formModel().errors().length > 0) {
+      <div hlmAlert variant="destructive" class="mb-3">
+        <ng-icon name="lucideCircleAlert" />
+        <h4 hlmAlertTitle i18n>Submission Error</h4>
+        <div hlmAlertDescription>
+          @for (err of formModel().errors(); track err) {
+            <p>{{ err.message }}</p>
+          }
+        </div>
       </div>
-    </div>
+    }
   }
   <form [formRoot]="formModel" id="form-register">
     <div hlmFieldGroup>
@@ -80,9 +84,9 @@
         }
       </div>
       <div hlmField orientation="horizontal">
-        <hlm-checkbox [formField]="formModel.consent" inputId="consent" />
+        <!-- <hlm-checkbox [formField]="formModel.consent" inputId="consent" /> -->
         <label hlmFieldLabel for="consent" i18n
-          >I agree to MogTrade's
+          >By signing up, I agree to MogTrade's
           <a routerLink="/legal" class="text-accent">Terms and conditions</a></label
         >
       </div>
@@ -117,6 +121,10 @@
       [disabled]="signingUp()"
       class="w-full cursor-pointer relative"
     >
+
+      @if (oauthSignInProvider() == provider.name && oauthSigningIn()) {
+        <hlm-spinner icon="lucideLoader" />
+      }
       <ng-icon [name]="provider.icon" />
       <span>{{ provider.label }}</span>
       <!-- <span class="rounded-md absolute z-10 bottom-full translate-y-1/2 left-3/5 translate-x-1/2 pointer-events-none bg-accent text-accent-foreground p-1">Last used</span> -->

@@ -1,54 +1,4 @@
-<div class="flex items-center p-2 justify-between">
-  <nav hlmNavigationMenu>
-    <ul hlmNavigationMenuList>
-      @for (item of links; track $index) {
-        <li hlmNavigationMenuItem>
-          <button class="cursor-pointer" hlmNavigationMenuTrigger>
-            <span>{{ item.label }}</span>
-          </button>
-          @if (item.children) {
-            <hlm-navigation-menu-content *hlmNavigationMenuPortal>
-              <ul class="grid lg:grid-cols-[.75fr_1fr] gap-2 lg:w-[500px]">
-                @for (i of item.children; track $index) {
-                  <li class="row-span-3">
-                    <a
-                      hlmNavigationMenuLink
-                      [routerLink]="i.path"
-                      routerLinkActive="fll"
-                      #rla="routerLinkActive"
-                      [active]="rla.isActive"
-                      class="from-muted/50 to muted grid grid-cols-[auto_1fr] space-y-2 h-full items-center rounded-md bg-linear-to-b p-4 no-underline outline-hidden select-none focus:shadow-md"
-                      [href]="i.path"
-                    >
-                      <ng-icon [name]="i.icon" size="24px" class="block" />
-                      <div class="space-y-2 items-end text-accent">
-                        <p class="mb-2 text-lg font-medium sm:mt-4">{{ i.label }}</p>
-                        <p class="text-muted-foreground text-sm leading-tight">
-                          {{ i.description }}
-                        </p>
-                      </div>
-                    </a>
-                  </li>
-                }
-              </ul>
-            </hlm-navigation-menu-content>
-          }
-        </li>
-      }
-    </ul>
-  </nav>
-  <div class="flex items-center gap-3">
-    <button hlmBtn variant="ghost">
-      <ng-icon name="lucideSearch" />
-    </button>
-    <a routerLink="/auth/login" hlmBtn variant="outline" size="lg" i18n="@@txt.login">Login</a>
-    <!-- <a routerLink="/auth/register" hlmBtn variant="outline" size="lg" i18n="@@txt.register"
-      >Sign up</a
-    > -->
-    <mt-theme-switcher />
-    <mt-locale-switcher />
-  </div>
-</div>
+<mt-nav-bar [signedIn]="signedIn()" [links]="links" />
 <!-- Hero -->
 <section class="flex flex-wrap lg:justify-between gap-4 p-2">
   <div class="space-y-3">
@@ -63,10 +13,11 @@
     </div>
     <h3 class="font-semibold text-lg" i18n>The World's Leading Multi-asset Exchange platform</h3>
     <a
-      routerLink="/auth/register"
+      routerLink="/console"
       class="text-xl bg-accent px-3 text-accent-foreground py-2 text-center font-medium"
-      i18n="@@txt.register"
-      >Sign up</a
+      i18n="@@txt.get_started"
+      >Get Started</a
     >
   </div>
 </section>
+<mt-footer-links />

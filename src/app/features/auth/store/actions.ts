@@ -1,8 +1,16 @@
 const prefix = '[Auth]';
+
+export class CredentialSignIn {
+  static readonly type = `${prefix} credential sign in`;
+  constructor(
+    readonly email: string,
+    readonly password: string,
+  ) {}
+}
 export class OauthSignIn {
   static readonly type = `${prefix} oauth sign in`;
   constructor(
-    readonly type: string,
+    readonly provider: 'google' | 'facebook' | 'apple' | 'telegram',
     readonly redirectUrl: string,
   ) {}
 }
@@ -15,6 +23,9 @@ export class SignedOut {
 }
 export class AuthRefreshed {
   static readonly type = `${prefix} refreshed`;
+}
+export class RefreshAuth {
+  static readonly type = `${prefix} refresh`
 }
 export class CredentialSignUp {
   static readonly type = `${prefix} credential sign up`;

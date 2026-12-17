@@ -1,21 +1,13 @@
 import { DecimalPipe } from '@angular/common';
 import { Component, computed, inject } from '@angular/core';
 import { rxResource } from '@angular/core/rxjs-interop';
-import { RouterLink, RouterLinkActive } from '@angular/router';
-import { LocaleSwitcher, ThemeSwitcher } from '@app/shared/components';
+import { RouterLink } from '@angular/router';
+import { FooterLinks } from '@app/shared/components';
+import { NavBar } from '@app/shared/components/nav-bar/nav-bar';
 import { StatsService } from '@mogtrade/sdk/services';
-import { NgIcon, provideIcons } from '@ng-icons/core';
-import {
-  lucideCandlestickChart,
-  lucideChartArea,
-  lucideCoins,
-  lucideGamepad,
-  lucideSearch,
-  lucideSquaresIntersect,
-} from '@ng-icons/lucide';
-import { HlmButton } from '@spartan-ng/helm/button';
-import { HlmNavigationMenuImports } from '@spartan-ng/helm/navigation-menu';
+import { select } from '@ngxs/store';
 import { HlmSkeleton } from '@spartan-ng/helm/skeleton';
+import { isSignedIn } from '../auth/store/selectors';
 
 type NavRoute = {
   label: string;
@@ -28,32 +20,14 @@ type NavItem = Omit<NavRoute, 'description' | 'path' | 'icon'> & {
 };
 
 @Component({
-  imports: [
-    HlmNavigationMenuImports,
-    HlmButton,
-    RouterLink,
-    RouterLinkActive,
-    NgIcon,
-    ThemeSwitcher,
-    LocaleSwitcher,
-    HlmSkeleton,
-    DecimalPipe,
-  ],
-  viewProviders: [
-    provideIcons({
-      lucideCoins,
-      lucideSearch,
-      lucideCandlestickChart,
-      lucideChartArea,
-      lucideSquaresIntersect,
-      lucideGamepad,
-    }),
-  ],
+  imports: [RouterLink, HlmSkeleton, DecimalPipe, NavBar, FooterLinks],
+  viewProviders: [],
   selector: 'mt-landing',
   styleUrl: './landing.page.scss',
   templateUrl: './landing.page.html',
 })
 export class LandingPage {
+  protected readonly signedIn = select(isSignedIn);
   private readonly statsService = inject(StatsService);
   protected readonly userStats = rxResource({
     stream: () => this.statsService.getUserStats(),
@@ -64,7 +38,6 @@ export class LandingPage {
   protected readonly links: NavItem[] = [
     {
       label: $localize`Markets`,
-      // icon: 'lucideCoins',
       children: [
         {
           label: $localize`Overview`,

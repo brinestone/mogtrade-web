@@ -24,8 +24,8 @@ export const GetOrdersResponseContent = zod.object({
   "limitPrice": zod.string().regex(getOrdersResponseContentDataItemLimitPriceRegExp).optional(),
   "stopPrice": zod.string().regex(getOrdersResponseContentDataItemStopPriceRegExp).optional(),
   "status": zod.enum(['pending', 'submitted', 'partially_filled', 'filled', 'cancelled', 'rejected', 'expired']),
-  "createdAt": zod.number(),
-  "updatedAt": zod.number()
+  "createdAt": zod.iso.datetime({"offset":true}),
+  "updatedAt": zod.iso.datetime({"offset":true})
 }))
 })
 

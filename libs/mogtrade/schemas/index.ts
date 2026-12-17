@@ -5,6 +5,8 @@
  * OpenAPI spec version: 1.0.0
  */
 
+export * from './begin-google-sign-in-params.zod';
+export * from './begin-google-sign-in-response-content.zod';
 export * from './begin-kyc-response-content.zod';
 export * from './check-email-available-params.zod';
 export * from './check-email-available-response-content.zod';

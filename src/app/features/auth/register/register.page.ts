@@ -1,4 +1,5 @@
 import { Component, inject, signal } from '@angular/core';
+import { toSignal } from '@angular/core/rxjs-interop';
 import { email, form, FormField, FormRoot, required, validate } from '@angular/forms/signals';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { actionsInProgress } from '@app/utils';
@@ -6,7 +7,7 @@ import { NgIcon, provideIcons } from '@ng-icons/core';
 import { lucideCircleAlert, lucideLoader } from '@ng-icons/lucide';
 import { remixGoogleFill } from '@ng-icons/remixicon';
 import { Navigate } from '@ngxs/router-plugin';
-import { dispatch } from '@ngxs/store';
+import { Actions, dispatch, ofActionDispatched } from '@ngxs/store';
 import { HlmAlert, HlmAlertDescription, HlmAlertTitle } from '@spartan-ng/helm/alert';
 import { HlmButton } from '@spartan-ng/helm/button';
 import {
@@ -17,11 +18,11 @@ import {
   HlmCardHeader,
   HlmCardTitle,
 } from '@spartan-ng/helm/card';
-import { HlmCheckbox } from '@spartan-ng/helm/checkbox';
 import { HlmFieldImports } from '@spartan-ng/helm/field';
 import { HlmInput } from '@spartan-ng/helm/input';
 import { HlmMarker, HlmMarkerContent } from '@spartan-ng/helm/marker';
 import { HlmSpinner } from '@spartan-ng/helm/spinner';
+import { map } from 'rxjs';
 import { CredentialSignUp, OauthSignIn } from '../store';
 
 type RegisterModel = {
@@ -43,7 +44,6 @@ type RegisterModel = {
     HlmMarkerContent,
     HlmCardFooter,
     HlmInput,
-    HlmCheckbox,
     HlmSpinner,
     NgIcon,
     HlmCardAction,
@@ -66,13 +66,14 @@ type RegisterModel = {
   templateUrl: './register.page.html',
   hostDirectives: [HlmCard],
   host: {
-    class: 'light:shadow-md w-full max-w-sm',
+    class: 'light:shadow-md w-full max-w-md',
   },
 })
 export class RegisterPage {
   protected oauthProviders = [
     {
       label: $localize`Google`,
+      name: 'google' as const,
       icon: 'remixGoogleFill',
       handler: this.handleGoogleSignUp.bind(this),
     },
@@ -84,6 +85,13 @@ export class RegisterPage {
     password: '',
     name: '',
   });
+  private actions$ = inject(Actions);
+  protected readonly oauthSignInProvider = toSignal(
+    this.actions$.pipe(
+      ofActionDispatched(OauthSignIn),
+      map((o) => o.provider),
+    ),
+  );
   private readonly signUp = dispatch(CredentialSignUp);
   private readonly navigate = dispatch(Navigate);
   private readonly route = inject(ActivatedRoute);

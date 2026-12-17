@@ -6,8 +6,15 @@ import { Navigate } from '@ngxs/router-plugin';
 import { SESSION_STORAGE_ENGINE, withStorageFeature } from '@ngxs/storage-plugin';
 import { Action, NgxsOnInit, provideStates, State, StateContext, StateToken } from '@ngxs/store';
 import { patch } from '@ngxs/store/operators';
-import { tap } from 'rxjs';
-import { CredentialSignUp, SignedOut } from './actions';
+import { concatMap, tap, throwError } from 'rxjs';
+import {
+  AuthRefreshed,
+  CredentialSignIn,
+  CredentialSignUp,
+  OauthSignIn,
+  RefreshAuth,
+  SignedOut,
+} from './actions';
 
 export type AuthStateModel = {
   principal?: User;
@@ -25,6 +32,13 @@ export const AUTH_STATE = new StateToken<AuthStateModel>('auth');
 class AuthState implements NgxsOnInit {
   private authService = inject(AuthService);
 
+  @Action(CredentialSignIn, { cancelUncompleted: true })
+  onCredentialSignIn(ctx: Context, action: CredentialSignIn) {
+    return this.authService
+      .credentialSignIn(action)
+      .pipe(concatMap(() => ctx.dispatch(RefreshAuth)));
+  }
+
   @Action(CredentialSignUp, { cancelUncompleted: true })
   onCredentialSignUp(ctx: Context, action: CredentialSignUp) {
     return this.authService.credentialSignUp({
@@ -41,8 +55,28 @@ class AuthState implements NgxsOnInit {
       .dispatch(new Navigate(['/auth/login'], undefined, { onSameUrlNavigation: 'reload' }))
       .pipe(tap(() => ctx.setState(defaultStateValue)));
   }
+
+  @Action(RefreshAuth, { cancelUncompleted: true })
+  onRefresh(ctx: Context) {
+    return this.authService.getMe().pipe(
+      tap((principal) => ctx.setState(patch({ principal }))),
+      concatMap(() => ctx.dispatch(AuthRefreshed)),
+    );
+  }
+
+  @Action(OauthSignIn)
+  onOauthSignIn(ctx: Context, { provider, redirectUrl }: OauthSignIn) {
+    if (provider == 'google') {
+      return this.authService
+        .beginGoogleSignIn({ redirect: redirectUrl })
+        .pipe(tap(({ redirect }) => (location.href = redirect)));
+    }
+
+    return throwError(() => new Error('Invalid oauth provider: ' + provider));
+  }
+
   ngxsOnInit(ctx: Context): void {
-    this.authService.getMe().pipe(tap((principal) => ctx.setState(patch({ principal }))));
+    ctx.dispatch(RefreshAuth);
   }
 }
 

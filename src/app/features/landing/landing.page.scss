@@ -1,4 +1,4 @@
 @reference "tailwindcss";
 :host {
-  @apply h-full block;
+  @apply h-full grid grid-rows-[auto_1fr_auto];
 }

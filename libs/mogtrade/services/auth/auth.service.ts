@@ -23,10 +23,13 @@ import type {
 } from 'rxjs';
 
 import {
+  BeginGoogleSignInResponseContent,
   CheckEmailAvailableResponseContent,
   User
 } from '../../schemas';
 import type {
+  BeginGoogleSignInParams,
+  BeginGoogleSignInResponseContentOutput,
   CheckEmailAvailableParams,
   CheckEmailAvailableResponseContentOutput,
   ConfirmPasswordResetParams,
@@ -252,6 +255,74 @@ export class AuthService {
     );
   }
 /**
+ * Begin google oauth sign in flow
+ */
+ beginGoogleSignIn(params: BeginGoogleSignInParams, options?: HttpClientBodyOptions): Observable<BeginGoogleSignInResponseContentOutput>;
+ beginGoogleSignIn(params: BeginGoogleSignInParams, options?: HttpClientEventOptions): Observable<HttpEvent<BeginGoogleSignInResponseContentOutput>>;
+ beginGoogleSignIn(params: BeginGoogleSignInParams, options?: HttpClientResponseOptions): Observable<AngularHttpResponse<BeginGoogleSignInResponseContentOutput>>;
+  beginGoogleSignIn(
+    params: BeginGoogleSignInParams, options?: HttpClientObserveOptions): Observable<BeginGoogleSignInResponseContentOutput | HttpEvent<BeginGoogleSignInResponseContentOutput> | AngularHttpResponse<BeginGoogleSignInResponseContentOutput>> {
+    const filteredParams = filterParams({...params, ...paramsToObject(options?.params)}, new Set<string>([]));
+
+    if (options?.observe === 'events') {
+      return this.http.get<BeginGoogleSignInResponseContentOutput>(
+      `/api/v1/auth/login/google`,{
+    ...(options as Omit<NonNullable<typeof options>, 'observe'>),
+        observe: 'events',
+        params: filteredParams,}
+    ).pipe(map(event => event instanceof AngularHttpResponse ? event.clone({ body: BeginGoogleSignInResponseContent.parse(event.body) }) : event));
+    }
+
+    if (options?.observe === 'response') {
+      return this.http.get<BeginGoogleSignInResponseContentOutput>(
+      `/api/v1/auth/login/google`,{
+    ...(options as Omit<NonNullable<typeof options>, 'observe'>),
+        observe: 'response',
+        params: filteredParams,}
+    ).pipe(map(response => response.clone({ body: BeginGoogleSignInResponseContent.parse(response.body) })));
+    }
+
+    return this.http.get<BeginGoogleSignInResponseContentOutput>(
+      `/api/v1/auth/login/google`,{
+    ...(options as Omit<NonNullable<typeof options>, 'observe'>),
+        observe: 'body',
+        params: filteredParams,}
+    ).pipe(map(data => BeginGoogleSignInResponseContent.parse(data)));
+  }
+/**
+ * Get current user information
+ */
+ getMe( options?: HttpClientBodyOptions): Observable<UserOutput>;
+ getMe( options?: HttpClientEventOptions): Observable<HttpEvent<UserOutput>>;
+ getMe( options?: HttpClientResponseOptions): Observable<AngularHttpResponse<UserOutput>>;
+  getMe(
+     options?: HttpClientObserveOptions): Observable<UserOutput | HttpEvent<UserOutput> | AngularHttpResponse<UserOutput>> {
+    if (options?.observe === 'events') {
+      return this.http.get<UserOutput>(
+      `/api/v1/auth/me`,{
+        ...(options as Omit<NonNullable<typeof options>, 'observe'>),
+        observe: 'events',
+      }
+    ).pipe(map(event => event instanceof AngularHttpResponse ? event.clone({ body: User.parse(event.body) }) : event));
+    }
+
+    if (options?.observe === 'response') {
+      return this.http.get<UserOutput>(
+      `/api/v1/auth/me`,{
+        ...(options as Omit<NonNullable<typeof options>, 'observe'>),
+        observe: 'response',
+      }
+    ).pipe(map(response => response.clone({ body: User.parse(response.body) })));
+    }
+
+    return this.http.get<UserOutput>(
+      `/api/v1/auth/me`,{
+        ...(options as Omit<NonNullable<typeof options>, 'observe'>),
+        observe: 'body',
+      }
+    ).pipe(map(data => User.parse(data)));
+  }
+/**
  * Validates a password-reset token and redirects to the client-supplied callback URL. Marks the verification token as primed so it can only be used once.
  */
  confirmPasswordReset<TData = void>(params: ConfirmPasswordResetParams, options?: HttpClientBodyOptions): Observable<TData>;
@@ -427,46 +498,14 @@ export class AuthService {
       }
     );
   }
-/**
- * Get current user information
- */
- getMe( options?: HttpClientBodyOptions): Observable<UserOutput>;
- getMe( options?: HttpClientEventOptions): Observable<HttpEvent<UserOutput>>;
- getMe( options?: HttpClientResponseOptions): Observable<AngularHttpResponse<UserOutput>>;
-  getMe(
-     options?: HttpClientObserveOptions): Observable<UserOutput | HttpEvent<UserOutput> | AngularHttpResponse<UserOutput>> {
-    if (options?.observe === 'events') {
-      return this.http.get<UserOutput>(
-      `/api/v1/me`,{
-        ...(options as Omit<NonNullable<typeof options>, 'observe'>),
-        observe: 'events',
-      }
-    ).pipe(map(event => event instanceof AngularHttpResponse ? event.clone({ body: User.parse(event.body) }) : event));
-    }
-
-    if (options?.observe === 'response') {
-      return this.http.get<UserOutput>(
-      `/api/v1/me`,{
-        ...(options as Omit<NonNullable<typeof options>, 'observe'>),
-        observe: 'response',
-      }
-    ).pipe(map(response => response.clone({ body: User.parse(response.body) })));
-    }
-
-    return this.http.get<UserOutput>(
-      `/api/v1/me`,{
-        ...(options as Omit<NonNullable<typeof options>, 'observe'>),
-        observe: 'body',
-      }
-    ).pipe(map(data => User.parse(data)));
-  }
 };
 
 export type CheckEmailAvailableClientResult = NonNullable<CheckEmailAvailableResponseContentOutput>
 export type CredentialSignInClientResult = NonNullable<void>
+export type BeginGoogleSignInClientResult = NonNullable<BeginGoogleSignInResponseContentOutput>
+export type GetMeClientResult = NonNullable<UserOutput>
 export type ConfirmPasswordResetClientResult = NonNullable<void>
 export type RequestPasswordResetClientResult = NonNullable<void>
 export type SubmitPasswordResetClientResult = NonNullable<void>
 export type RotateAccessTokenClientResult = NonNullable<void>
 export type CredentialSignUpClientResult = NonNullable<void>
-export type GetMeClientResult = NonNullable<UserOutput>

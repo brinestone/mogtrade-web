@@ -13,7 +13,7 @@ export const GetWalletInfoResponseContent = zod.object({
   "balance": zod.string().regex(getWalletInfoResponseContentBalanceRegExp),
   "walletId": zod.string().regex(getWalletInfoResponseContentWalletIdRegExp),
   "totalTransactions": zod.number(),
-  "lastActivityAt": zod.number().optional()
+  "lastActivityAt": zod.iso.datetime({"offset":true}).optional()
 })
 
 export type GetWalletInfoResponseContent = zod.input<typeof GetWalletInfoResponseContent>;

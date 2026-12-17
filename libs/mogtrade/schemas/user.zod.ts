@@ -10,12 +10,12 @@ export const userEmailRegExp = new RegExp('^[a-zA-Z0-9_.+-]+@[a-zA-Z0-9-]+\\.[a-
 export const userIdRegExp = new RegExp('^[0-9A-HJKMNP-TV-Z]{26}$');
 
 export const User = zod.object({
-  "name": zod.string(),
+  "createdAt": zod.iso.datetime({"offset":true}).optional(),
+  "updatedAt": zod.iso.datetime({"offset":true}).optional(),
+  "names": zod.string(),
   "email": zod.string().regex(userEmailRegExp),
-  "createdAt": zod.number(),
   "id": zod.string().regex(userIdRegExp),
-  "emailVerified": zod.boolean(),
-  "updatedAt": zod.number()
+  "emailVerified": zod.boolean()
 })
 
 export type User = zod.input<typeof User>;

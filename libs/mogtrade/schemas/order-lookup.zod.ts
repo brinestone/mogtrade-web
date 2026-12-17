@@ -21,8 +21,8 @@ export const OrderLookup = zod.object({
   "limitPrice": zod.string().regex(orderLookupLimitPriceRegExp).optional(),
   "stopPrice": zod.string().regex(orderLookupStopPriceRegExp).optional(),
   "status": zod.enum(['pending', 'submitted', 'partially_filled', 'filled', 'cancelled', 'rejected', 'expired']),
-  "createdAt": zod.number(),
-  "updatedAt": zod.number()
+  "createdAt": zod.iso.datetime({"offset":true}),
+  "updatedAt": zod.iso.datetime({"offset":true})
 })
 
 export type OrderLookup = zod.input<typeof OrderLookup>;

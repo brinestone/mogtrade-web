@@ -8,8 +8,8 @@ import * as zod from 'zod';
 
 export const GetKycStatusResponseContent = zod.object({
   "status": zod.enum(['pending', 'verifying', 'verified', 'rejected', 'expired']).describe('The verification status of a KYC record.'),
-  "expiresAt": zod.number().optional().describe('RFC 3339 timestamp when the KYC record expires'),
-  "verifyBefore": zod.number().optional().describe('RFC 3339 deadline by which verification must be completed'),
+  "expiresAt": zod.iso.datetime({"offset":true}).optional().describe('RFC 3339 timestamp when the KYC record expires'),
+  "verifyBefore": zod.iso.datetime({"offset":true}).optional().describe('RFC 3339 deadline by which verification must be completed'),
   "pending": zod.array(zod.string()).describe('List of actions the user still needs to take'),
   "isReady": zod.boolean().describe('Whether the profile is complete enough to submit for verification')
 })
