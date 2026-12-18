@@ -1,0 +1,172 @@
+<div class="space-y-6 max-w-3xl">
+  <!-- Header -->
+  <section class="space-y-2" aria-labelledby="settings-heading">
+    <h1 id="settings-heading" class="text-2xl font-bold tracking-tight" i18n="@@settings.heading">Settings</h1>
+    <p class="text-muted-foreground" i18n="@@settings.subtitle">Manage your account preferences and security</p>
+  </section>
+
+  <!-- Settings sections -->
+  <section aria-labelledby="profile-heading">
+    <hlm-card>
+      <div hlmCardHeader>
+        <div class="flex items-center gap-3">
+          <div class="h-10 w-10 rounded-lg bg-primary/10 flex items-center justify-center" aria-hidden="true">
+            <ng-icon name="lucideUser" size="20" class="text-primary" />
+          </div>
+          <div>
+            <h3 hlmCardTitle class="text-lg" i18n="@@settings.sections.profile">Profile</h3>
+            <p hlmCardDescription i18n="@@settings.sections.profileDesc">Personal information and display preferences</p>
+          </div>
+        </div>
+      </div>
+      <div hlmCardContent class="pt-0">
+        <div class="space-y-4">
+          <a routerLink="/console/settings/profile" class="flex items-center justify-between p-4 rounded-lg border border-border hover:bg-accent transition-colors focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2">
+            <div class="flex items-center gap-3">
+              <ng-icon name="lucideUser" size="20" class="text-muted-foreground" aria-hidden="true" />
+              <div>
+                <p class="font-medium" i18n="@@settings.profile.personalInfo">Personal Information</p>
+                <p class="text-sm text-muted-foreground" i18n="@@settings.profile.personalInfoDesc">Name, email, and avatar</p>
+              </div>
+            </div>
+            <ng-icon name="lucideSettings" size="18" class="text-muted-foreground" aria-hidden="true" />
+          </a>
+          <a routerLink="/console/settings/preferences" class="flex items-center justify-between p-4 rounded-lg border border-border hover:bg-accent transition-colors focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2">
+            <div class="flex items-center gap-3">
+              <ng-icon name="lucidePalette" size="20" class="text-muted-foreground" aria-hidden="true" />
+              <div>
+                <p class="font-medium" i18n="@@settings.profile.preferences">Display Preferences</p>
+                <p class="text-sm text-muted-foreground" i18n="@@settings.profile.preferencesDesc">Theme, language, and layout</p>
+              </div>
+            </div>
+            <ng-icon name="lucideSettings" size="18" class="text-muted-foreground" aria-hidden="true" />
+          </a>
+        </div>
+      </div>
+    </hlm-card>
+  </section>
+
+  <section aria-labelledby="security-heading">
+    <hlm-card>
+      <div hlmCardHeader>
+        <div class="flex items-center gap-3">
+          <div class="h-10 w-10 rounded-lg bg-red-100/10 flex items-center justify-center" aria-hidden="true">
+            <ng-icon name="lucideShield" size="20" class="text-red-500" />
+          </div>
+          <div>
+            <h3 hlmCardTitle class="text-lg" i18n="@@settings.sections.security">Security</h3>
+            <p hlmCardDescription i18n="@@settings.sections.securityDesc">Password, two-factor authentication, and sessions</p>
+          </div>
+        </div>
+      </div>
+      <div hlmCardContent class="pt-0">
+        <div class="space-y-4">
+          <a routerLink="/console/settings/security" class="flex items-center justify-between p-4 rounded-lg border border-border hover:bg-accent transition-colors focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2">
+            <div class="flex items-center gap-3">
+              <ng-icon name="lucideKey" size="20" class="text-muted-foreground" aria-hidden="true" />
+              <div>
+                <p class="font-medium" i18n="@@settings.security.password2fa">Password & 2FA</p>
+                <p class="text-sm text-muted-foreground" i18n="@@settings.security.password2faDesc">Change password and manage 2FA</p>
+              </div>
+            </div>
+            <ng-icon name="lucideSettings" size="18" class="text-muted-foreground" aria-hidden="true" />
+          </a>
+          <a routerLink="/console/settings/sessions" class="flex items-center justify-between p-4 rounded-lg border border-border hover:bg-accent transition-colors focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2">
+            <div class="flex items-center gap-3">
+              <ng-icon name="lucideShield" size="20" class="text-muted-foreground" aria-hidden="true" />
+              <div>
+                <p class="font-medium" i18n="@@settings.security.sessions">Active Sessions</p>
+                <p class="text-sm text-muted-foreground" i18n="@@settings.security.sessionsDesc">Manage logged in devices</p>
+              </div>
+            </div>
+            <ng-icon name="lucideSettings" size="18" class="text-muted-foreground" aria-hidden="true" />
+          </a>
+        </div>
+      </div>
+    </hlm-card>
+  </section>
+
+  <section aria-labelledby="notifications-heading">
+    <hlm-card>
+      <div hlmCardHeader>
+        <div class="flex items-center gap-3">
+          <div class="h-10 w-10 rounded-lg bg-blue-100/10 flex items-center justify-center" aria-hidden="true">
+            <ng-icon name="lucideBell" size="20" class="text-blue-500" />
+          </div>
+          <div>
+            <h3 hlmCardTitle class="text-lg" i18n="@@settings.sections.notifications">Notifications</h3>
+            <p hlmCardDescription i18n="@@settings.sections.notificationsDesc">Email, push, and in-app notification preferences</p>
+          </div>
+        </div>
+      </div>
+      <div hlmCardContent class="pt-0">
+        <a routerLink="/console/settings/notifications" class="flex items-center justify-between p-4 rounded-lg border border-border hover:bg-accent transition-colors focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2">
+          <div class="flex items-center gap-3">
+            <ng-icon name="lucideBell" size="20" class="text-muted-foreground" aria-hidden="true" />
+            <div>
+              <p class="font-medium" i18n="@@settings.notifications.preferences">Notification Preferences</p>
+              <p class="text-sm text-muted-foreground" i18n="@@settings.notifications.preferencesDesc">Choose what you want to be notified about</p>
+            </div>
+          </div>
+          <ng-icon name="lucideSettings" size="18" class="text-muted-foreground" aria-hidden="true" />
+        </a>
+      </div>
+    </hlm-card>
+  </section>
+
+  <section aria-labelledby="api-heading">
+    <hlm-card>
+      <div hlmCardHeader>
+        <div class="flex items-center gap-3">
+          <div class="h-10 w-10 rounded-lg bg-purple-100/10 flex items-center justify-center" aria-hidden="true">
+            <ng-icon name="lucideSettings" size="20" class="text-purple-500" />
+          </div>
+          <div>
+            <h3 hlmCardTitle class="text-lg" i18n="@@settings.sections.api">API Keys</h3>
+            <p hlmCardDescription i18n="@@settings.sections.apiDesc">Manage API access for trading bots and integrations</p>
+          </div>
+        </div>
+      </div>
+      <div hlmCardContent class="pt-0">
+        <a routerLink="/console/settings/api" class="flex items-center justify-between p-4 rounded-lg border border-border hover:bg-accent transition-colors focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2">
+          <div class="flex items-center gap-3">
+            <ng-icon name="lucideSettings" size="20" class="text-muted-foreground" aria-hidden="true" />
+            <div>
+              <p class="font-medium" i18n="@@settings.api.management">API Management</p>
+              <p class="text-sm text-muted-foreground" i18n="@@settings.api.managementDesc">Create and manage API keys</p>
+            </div>
+          </div>
+          <ng-icon name="lucideSettings" size="18" class="text-muted-foreground" aria-hidden="true" />
+        </a>
+      </div>
+    </hlm-card>
+  </section>
+
+  <!-- Danger zone -->
+  <section aria-labelledby="danger-heading">
+    <hlm-card class="border-destructive/50">
+      <div hlmCardHeader>
+        <div class="flex items-center gap-3">
+          <div class="h-10 w-10 rounded-lg bg-destructive/10 flex items-center justify-center" aria-hidden="true">
+            <ng-icon name="lucideShield" size="20" class="text-destructive" />
+          </div>
+          <div>
+            <h3 hlmCardTitle class="text-lg text-destructive" i18n="@@settings.sections.dangerZone">Danger Zone</h3>
+            <p hlmCardDescription i18n="@@settings.sections.dangerZoneDesc">Irreversible account actions</p>
+          </div>
+        </div>
+      </div>
+      <div hlmCardContent class="pt-0">
+        <div class="p-4 rounded-lg border border-destructive/50 bg-destructive/5">
+          <div class="flex items-center justify-between">
+            <div>
+              <p class="font-medium text-destructive" i18n="@@settings.danger.deleteAccount">Delete Account</p>
+              <p class="text-sm text-muted-foreground" i18n="@@settings.danger.deleteAccountDesc">Permanently delete your account and all data</p>
+            </div>
+            <button hlmBtn variant="destructive" class="ml-4" i18n="@@settings.danger.deleteAccountBtn">Delete Account</button>
+          </div>
+        </div>
+      </div>
+    </hlm-card>
+  </section>
+</div>

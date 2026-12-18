@@ -1,6 +1,6 @@
 import { Component, inject, signal } from '@angular/core';
 import { form, FormField, FormRoot, required } from '@angular/forms/signals';
-import { RouterLink } from '@angular/router';
+import { ActivatedRoute, RouterLink } from '@angular/router';
 import { actionsInProgress } from '@app/utils';
 import { NgIcon, provideIcons } from '@ng-icons/core';
 import { lucideCircleAlert, lucideLoader } from '@ng-icons/lucide';
@@ -23,6 +23,7 @@ import { Actions, dispatch, ofActionDispatched } from '@ngxs/store';
 import { HttpErrorResponse } from '@angular/common/http';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { map } from 'rxjs';
+import { Navigate } from '@ngxs/router-plugin';
 
 type LoginModel = {
   email: string;
@@ -78,7 +79,9 @@ export class LoginPage {
     ),
   );
   protected readonly credentialSignIn = dispatch(CredentialSignIn);
+  private readonly route = inject(ActivatedRoute);
   protected readonly oauthSignIn = dispatch(OauthSignIn);
+  protected readonly navigate = dispatch(Navigate);
   protected readonly signingIn = actionsInProgress(CredentialSignIn, OauthSignIn);
   protected readonly oauthSigningIn = actionsInProgress(OauthSignIn);
   protected readonly formData = signal<LoginModel>(defaultLoginModelValue);
@@ -94,7 +97,11 @@ export class LoginPage {
         action: async (root) => {
           const { email, password } = root().value();
           try {
-            return await this.credentialSignIn(email, password);
+            await this.credentialSignIn(email, password);
+            const redirect = decodeURIComponent(
+              this.route.snapshot.queryParams['continue'] || '/console',
+            );
+            return await this.navigate([redirect]);
           } catch (e) {
             let msg: string;
             if (e instanceof HttpErrorResponse) {

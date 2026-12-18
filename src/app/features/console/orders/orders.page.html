@@ -1,0 +1,95 @@
+<div class="space-y-6">
+  <!-- Header -->
+  <section
+    class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4"
+    aria-labelledby="orders-heading"
+  >
+    <div>
+      <h1 id="orders-heading" class="text-2xl font-bold tracking-tight" i18n="@@orders.heading">
+        Orders
+      </h1>
+      <p class="text-muted-foreground" i18n="@@orders.subtitle">
+        Manage and track your trading orders
+      </p>
+    </div>
+    <div class="flex items-center gap-2">
+      <button hlmBtn variant="outline" size="lg" i18n="@@orders.filtersBtn">
+        <ng-icon name="lucideFilter" size="16" class="mr-2" aria-hidden="true" />
+        Filters
+      </button>
+      <button hlmBtn size="lg" i18n="@@orders.newOrderBtn">
+        <ng-icon name="lucidePlus" size="16" class="mr-2" aria-hidden="true" />
+        New Order
+      </button>
+    </div>
+  </section>
+
+  <!-- Search and filter bar -->
+  <section class="flex flex-col sm:flex-row gap-4" aria-label="Order search and filters">
+    <div class="relative flex-1">
+      <ng-icon
+        name="lucideSearch"
+        size="18"
+        class="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground"
+        aria-hidden="true"
+      />
+      <input
+        hlmInput
+        type="search"
+        placeholder="Search orders..."
+        i18n-placeholder="@@orders.searchPlaceholder"
+        class="pl-10"
+        aria-label="Search orders"
+      />
+    </div>
+    <select
+      hlmInput
+      class="w-full sm:w-auto"
+      aria-label="Filter by status"
+      i18n-aria-label="@@orders.statusFilter"
+    >
+      <option value="all" i18n="@@orders.status.all">All Statuses</option>
+      <option value="open" i18n="@@orders.status.open">Open</option>
+      <option value="filled" i18n="@@orders.status.filled">Filled</option>
+      <option value="cancelled" i18n="@@orders.status.cancelled">Cancelled</option>
+      <option value="expired" i18n="@@orders.status.expired">Expired</option>
+    </select>
+    <select
+      hlmInput
+      class="w-full sm:w-auto"
+      aria-label="Filter by type"
+      i18n-aria-label="@@orders.typeFilter"
+    >
+      <option value="all" i18n="@@orders.type.all">All Types</option>
+      <option value="market" i18n="@@orders.type.market">Market</option>
+      <option value="limit" i18n="@@orders.type.limit">Limit</option>
+      <option value="stop" i18n="@@orders.type.stop">Stop</option>
+    </select>
+  </section>
+
+  <!-- Orders table placeholder -->
+  <hlm-card>
+    <div hlmCardHeader>
+      <h3 hlmCardTitle i18n="@@orders.history.title">Order History</h3>
+      <p hlmCardDescription i18n="@@orders.history.subtitle">Your recent orders will appear here</p>
+    </div>
+    <div hlmCardContent>
+      <div class="text-center py-12">
+        <ng-icon
+          name="lucideShoppingBag"
+          size="48"
+          class="mx-auto text-muted-foreground/50 mb-4"
+          aria-hidden="true"
+        />
+        <h3 class="text-lg font-medium mb-2" i18n="@@orders.empty.title">No orders yet</h3>
+        <p class="text-muted-foreground mb-6" i18n="@@orders.empty.subtitle">
+          Start trading by creating your first order
+        </p>
+        <button size="lg" hlmBtn routerLink="/console/orders" [queryParams]="{ new: 'true' }">
+          <ng-icon name="lucidePlus" size="16" class="mr-2" aria-hidden="true" />
+          <span i18n="@@orders.createOrderBtn">Create Order</span>
+        </button>
+      </div>
+    </div>
+  </hlm-card>
+</div>

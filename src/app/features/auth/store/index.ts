@@ -6,7 +6,7 @@ import { Navigate } from '@ngxs/router-plugin';
 import { SESSION_STORAGE_ENGINE, withStorageFeature } from '@ngxs/storage-plugin';
 import { Action, NgxsOnInit, provideStates, State, StateContext, StateToken } from '@ngxs/store';
 import { patch } from '@ngxs/store/operators';
-import { concatMap, tap, throwError } from 'rxjs';
+import { catchError, concatMap, tap, throwError } from 'rxjs';
 import {
   AuthRefreshed,
   CredentialSignIn,
@@ -14,12 +14,15 @@ import {
   OauthSignIn,
   RefreshAuth,
   SignedOut,
+  SignOut,
 } from './actions';
+import { HttpErrorResponse } from '@angular/common/http';
 
 export type AuthStateModel = {
   principal?: User;
+  signedIn: boolean;
 };
-const defaultStateValue: AuthStateModel = {};
+const defaultStateValue: AuthStateModel = { signedIn: false };
 
 type Context = StateContext<AuthStateModel>;
 export const AUTH_STATE = new StateToken<AuthStateModel>('auth');
@@ -32,11 +35,23 @@ export const AUTH_STATE = new StateToken<AuthStateModel>('auth');
 class AuthState implements NgxsOnInit {
   private authService = inject(AuthService);
 
+  @Action(SignOut, { cancelUncompleted: true })
+  onSignOut(ctx: Context) {
+    return this.authService.signOut().pipe(
+      tap(() => ctx.dispatch(SignedOut)),
+      catchError((e: HttpErrorResponse) => {
+        if (e.status == 401) return ctx.dispatch(SignedOut);
+        return throwError(() => e);
+      }),
+    );
+  }
+
   @Action(CredentialSignIn, { cancelUncompleted: true })
   onCredentialSignIn(ctx: Context, action: CredentialSignIn) {
-    return this.authService
-      .credentialSignIn(action)
-      .pipe(concatMap(() => ctx.dispatch(RefreshAuth)));
+    return this.authService.credentialSignIn(action).pipe(
+      tap(() => ctx.setState(patch({ signedIn: true }))),
+      concatMap(() => ctx.dispatch(RefreshAuth)),
+    );
   }
 
   @Action(CredentialSignUp, { cancelUncompleted: true })
@@ -76,7 +91,7 @@ class AuthState implements NgxsOnInit {
   }
 
   ngxsOnInit(ctx: Context): void {
-    ctx.dispatch(RefreshAuth);
+    if (ctx.getState().signedIn) ctx.dispatch(RefreshAuth);
   }
 }
 

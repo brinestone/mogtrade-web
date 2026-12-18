@@ -1,0 +1,23 @@
+@reference "tailwindcss";
+
+:host {
+  @apply block;
+}
+
+/* Interactive elements cursor */
+button,
+a[routerLink],
+[routerLink],
+[role="button"] {
+  @apply cursor-pointer;
+}
+
+/* Dark mode adjustments for colored badges */
+@media (prefers-color-scheme: dark) {
+  .bg-red-100 { @apply bg-red-900/30; }
+  .text-red-500 { @apply text-red-400; }
+  .bg-blue-100 { @apply bg-blue-900/30; }
+  .text-blue-500 { @apply text-blue-400; }
+  .bg-purple-100 { @apply bg-purple-900/30; }
+  .text-purple-500 { @apply text-purple-400; }
+}

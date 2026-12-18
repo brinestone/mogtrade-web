@@ -9,16 +9,6 @@ import { select } from '@ngxs/store';
 import { HlmSkeleton } from '@spartan-ng/helm/skeleton';
 import { isSignedIn } from '../auth/store/selectors';
 
-type NavRoute = {
-  label: string;
-  icon?: string;
-  path: string;
-  description?: string;
-};
-type NavItem = Omit<NavRoute, 'description' | 'path' | 'icon'> & {
-  children?: NavRoute[];
-};
-
 @Component({
   imports: [RouterLink, HlmSkeleton, DecimalPipe, NavBar, FooterLinks],
   viewProviders: [],
@@ -35,41 +25,4 @@ export class LandingPage {
   protected readonly verifiedUsers = computed(
     () => this.userStats.value()?.totalVerifiedUsers ?? 0,
   );
-  protected readonly links: NavItem[] = [
-    {
-      label: $localize`Markets`,
-      children: [
-        {
-          label: $localize`Overview`,
-          path: '/markets/overview',
-          icon: 'lucideSquaresIntersect',
-          description: $localize`See what's happening in the market right now`,
-        },
-        {
-          label: $localize`Popular`,
-          path: '/markets/popular',
-          icon: 'lucideChartArea',
-          description: $localize`Know what the most popular and hot assets are in the current market`,
-        },
-      ],
-    },
-    {
-      label: $localize`Trade`,
-      // icon: 'lucideCandlestickChart',
-      children: [
-        {
-          label: $localize`Spot`,
-          path: '/trade?type=spot',
-          icon: 'lucideCoins',
-          description: $localize`Trade spot with advanced tools`,
-        },
-        {
-          label: $localize`Demo`,
-          path: '/trade?type=spot&demo=virtual',
-          description: $localize`Trade using a virtual account to know learn`,
-          icon: 'lucideGamepad',
-        },
-      ],
-    },
-  ];
 }

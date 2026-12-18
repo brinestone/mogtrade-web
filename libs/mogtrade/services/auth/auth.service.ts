@@ -290,6 +290,42 @@ export class AuthService {
     ).pipe(map(data => BeginGoogleSignInResponseContent.parse(data)));
   }
 /**
+ * Sign out the current user, invalidating all refresh tokens and clearing auth cookies
+ */
+ signOut<TData = void>( options?: HttpClientBodyOptions): Observable<TData>;
+ signOut<TData = void>( options?: HttpClientEventOptions): Observable<HttpEvent<TData>>;
+ signOut<TData = void>( options?: HttpClientResponseOptions): Observable<AngularHttpResponse<TData>>;
+  signOut<TData = void>(
+     options?: HttpClientObserveOptions): Observable<TData | HttpEvent<TData> | AngularHttpResponse<TData>> {
+    if (options?.observe === 'events') {
+      return this.http.post<TData>(
+      `/api/v1/auth/logout`,
+      undefined,{
+        ...(options as Omit<NonNullable<typeof options>, 'observe'>),
+        observe: 'events',
+      }
+    );
+    }
+
+    if (options?.observe === 'response') {
+      return this.http.post<TData>(
+      `/api/v1/auth/logout`,
+      undefined,{
+        ...(options as Omit<NonNullable<typeof options>, 'observe'>),
+        observe: 'response',
+      }
+    );
+    }
+
+    return this.http.post<TData>(
+      `/api/v1/auth/logout`,
+      undefined,{
+        ...(options as Omit<NonNullable<typeof options>, 'observe'>),
+        observe: 'body',
+      }
+    );
+  }
+/**
  * Get current user information
  */
  getMe( options?: HttpClientBodyOptions): Observable<UserOutput>;
@@ -503,6 +539,7 @@ export class AuthService {
 export type CheckEmailAvailableClientResult = NonNullable<CheckEmailAvailableResponseContentOutput>
 export type CredentialSignInClientResult = NonNullable<void>
 export type BeginGoogleSignInClientResult = NonNullable<BeginGoogleSignInResponseContentOutput>
+export type SignOutClientResult = NonNullable<void>
 export type GetMeClientResult = NonNullable<UserOutput>
 export type ConfirmPasswordResetClientResult = NonNullable<void>
 export type RequestPasswordResetClientResult = NonNullable<void>

@@ -15,6 +15,10 @@ export class OauthSignIn {
   ) {}
 }
 
+export class SignOut {
+  static readonly type = `${prefix} sign out`
+}
+
 export class SignedIn {
   static readonly type = `${prefix} signed in`;
 }
