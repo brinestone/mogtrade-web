@@ -16,6 +16,15 @@ import { HlmButton } from '@spartan-ng/helm/button';
 import { RouterLink } from '@angular/router';
 import { Store } from '@ngxs/store';
 import { selectPrincipal } from '@app/features/auth/store/selectors';
+import {
+  HlmTableContainer,
+  HlmTable,
+  HlmTHead,
+  HlmTBody,
+  HlmTr,
+  HlmTh,
+  HlmTd,
+} from '@spartan-ng/helm/table';
 
 type StatCard = {
   label: string;
@@ -33,6 +42,15 @@ type QuickAction = {
   path: string;
 };
 
+type Activity = {
+  type: 'buy' | 'sell' | 'deposit';
+  asset: string;
+  amount: string;
+  price: string;
+  time: string;
+  status: 'filled' | 'pending' | 'completed';
+};
+
 @Component({
   imports: [
     HlmCard,
@@ -44,6 +62,13 @@ type QuickAction = {
     RouterLink,
     NgIcon,
     TitleCasePipe,
+    HlmTableContainer,
+    HlmTable,
+    HlmTHead,
+    HlmTBody,
+    HlmTr,
+    HlmTh,
+    HlmTd,
   ],
   viewProviders: [
     provideIcons({
@@ -126,10 +151,43 @@ export class DashboardPage {
     },
   ]);
 
-  readonly recentActivity = signal([
+  readonly recentActivity = signal<Activity[]>([
     { type: 'buy', asset: 'BTC/USDT', amount: '0.05', price: '$45,200', time: '2 min ago', status: 'filled' },
     { type: 'sell', asset: 'ETH/USDT', amount: '1.2', price: '$2,850', time: '15 min ago', status: 'filled' },
     { type: 'deposit', asset: 'USDT', amount: '5,000', price: '', time: '1 hour ago', status: 'completed' },
     { type: 'buy', asset: 'SOL/USDT', amount: '50', price: '$98.50', time: '3 hours ago', status: 'pending' },
   ]);
+
+  getTypeBadgeClass(type: Activity['type']): string {
+    switch (type) {
+      case 'buy':
+        return 'bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-400';
+      case 'sell':
+        return 'bg-red-100 text-red-800 dark:bg-red-900/30 dark:text-red-400';
+      case 'deposit':
+        return 'bg-blue-100 text-blue-800 dark:bg-blue-900/30 dark:text-blue-400';
+    }
+  }
+
+  getTypeIcon(type: Activity['type']): string {
+    switch (type) {
+      case 'buy':
+        return 'lucideTrendingUp';
+      case 'sell':
+        return 'lucideTrendingDown';
+      case 'deposit':
+        return 'lucideWallet';
+    }
+  }
+
+  getStatusBadgeClass(status: Activity['status']): string {
+    switch (status) {
+      case 'filled':
+        return 'bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-400';
+      case 'pending':
+        return 'bg-yellow-100 text-yellow-800 dark:bg-yellow-900/30 dark:text-yellow-400';
+      case 'completed':
+        return 'bg-blue-100 text-blue-800 dark:bg-blue-900/30 dark:text-blue-400';
+    }
+  }
 }
