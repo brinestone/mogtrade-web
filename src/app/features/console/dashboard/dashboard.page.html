@@ -1,1 +1,129 @@
-<p>dashboard works!</p>
+<div class="space-y-6">
+  <!-- Welcome header -->
+  <section class="space-y-2" aria-labelledby="welcome-heading">
+    <h1 id="welcome-heading" class="text-2xl font-bold tracking-tight" i18n="@@dashboard.welcome">
+      Welcome back, {{ principal()?.names?.split(' ')[0] ?? 'User' }}!
+    </h1>
+    <p class="text-muted-foreground" i18n="@@dashboard.subtitle">
+      Here's an overview of your trading activity and portfolio.
+    </p>
+  </section>
+
+  <!-- Stats grid -->
+  <section aria-labelledby="stats-heading">
+    <h2 id="stats-heading" class="sr-only" i18n="@@dashboard.stats.heading">Account Statistics</h2>
+    <div class="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+      @for (stat of stats(); track stat.label) {
+        <hlm-card class="transition-shadow hover:shadow-md">
+          <div hlmCardHeader class="flex flex-row items-center justify-between space-y-0 pb-2">
+            <div class="space-y-1">
+              <h3 hlmCardTitle class="text-sm font-medium text-muted-foreground">
+                {{ stat.label }}
+              </h3>
+              <p hlmCardDescription class="text-2xl font-bold tracking-tight">
+                {{ stat.value }}
+              </p>
+            </div>
+            <div class="h-10 w-10 rounded-lg bg-primary/10 flex items-center justify-center" aria-hidden="true">
+              <ng-icon [name]="stat.icon" size="20" class="text-primary" />
+            </div>
+          </div>
+          <div hlmCardContent class="pt-0">
+            @if (stat.change) {
+              <div class="flex items-center gap-1">
+                <ng-icon
+                  [name]="stat.changeType === 'up' ? 'lucideTrendingUp' : 'lucideTrendingDown'"
+                  size="14"
+                  [class]="stat.changeType === 'up' ? 'text-green-500' : 'text-red-500'"
+                  aria-hidden="true"
+                />
+                <span [class]="stat.changeType === 'up' ? 'text-green-500' : 'text-red-500'" class="text-sm font-medium">
+                  {{ stat.change }}
+                </span>
+                <span class="text-xs text-muted-foreground">{{ stat.description }}</span>
+              </div>
+            } @else {
+              <p class="text-xs text-muted-foreground">{{ stat.description }}</p>
+            }
+          </div>
+        </hlm-card>
+      }
+    </div>
+  </section>
+
+  <!-- Quick actions -->
+  <section aria-labelledby="actions-heading">
+    <div class="flex items-center justify-between mb-4">
+      <h2 id="actions-heading" class="text-lg font-semibold" i18n="@@dashboard.actions.heading">Quick Actions</h2>
+    </div>
+    <div class="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+      @for (action of quickActions(); track action.path) {
+        <a
+          routerLink="{{ action.path }}"
+          class="flex flex-col p-4 rounded-lg border border-border bg-card hover:border-primary/50 hover:bg-accent transition-colors focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2"
+        >
+          <div class="h-10 w-10 rounded-lg bg-primary/10 flex items-center justify-center mb-3" aria-hidden="true">
+            <ng-icon [name]="action.icon" size="20" class="text-primary" />
+          </div>
+          <h3 class="font-medium text-lg mb-1">{{ action.label }}</h3>
+          <p class="text-sm text-muted-foreground">{{ action.description }}</p>
+        </a>
+      }
+    </div>
+  </section>
+
+  <!-- Recent activity -->
+  <section aria-labelledby="activity-heading">
+    <div class="flex items-center justify-between mb-4">
+      <h2 id="activity-heading" class="text-lg font-semibold" i18n="@@dashboard.activity.heading">Recent Activity</h2>
+      <a routerLink="/console/orders" hlmBtn variant="ghost" size="sm" i18n="@@dashboard.activity.viewAll">View All</a>
+    </div>
+    <hlm-card>
+      <div hlmTableContainer>
+        <table hlmTable role="table">
+          <thead hlmTHead>
+            <tr hlmTr>
+              <th hlmTh i18n="@@dashboard.activity.columns.type">Type</th>
+              <th hlmTh i18n="@@dashboard.activity.columns.asset">Asset</th>
+              <th hlmTh i18n="@@dashboard.activity.columns.amount">Amount</th>
+              <th hlmTh i18n="@@dashboard.activity.columns.price">Price</th>
+              <th hlmTh i18n="@@dashboard.activity.columns.time">Time</th>
+              <th hlmTh i18n="@@dashboard.activity.columns.status">Status</th>
+            </tr>
+          </thead>
+          <tbody hlmTBody>
+            @for (activity of recentActivity(); track $index) {
+              <tr hlmTr>
+                <td hlmTd class="p-4">
+                  <span
+                    class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-medium"
+                    [class]="getTypeBadgeClass(activity.type)"
+                  >
+                    <ng-icon
+                      [name]="getTypeIcon(activity.type)"
+                      size="12"
+                      aria-hidden="true"
+                    />
+                    {{ activity.type | titlecase }}
+                  </span>
+                </td>
+                <td hlmTd class="p-4 font-mono text-sm">{{ activity.asset }}</td>
+                <td hlmTd class="p-4 font-mono text-sm">{{ activity.amount }}</td>
+                <td hlmTd class="p-4 font-mono text-sm">{{ activity.price || '-' }}</td>
+                <td hlmTd class="p-4 text-sm text-muted-foreground">{{ activity.time }}</td>
+                <td hlmTd class="p-4">
+                  <span
+                    class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium"
+                    [class]="getStatusBadgeClass(activity.status)"
+                  >
+                    {{ activity.status | titlecase }}
+                  </span>
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </hlm-card>
+  </section>
+</div>

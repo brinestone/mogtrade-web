@@ -26,6 +26,7 @@ export default defineConfig({
       filters: {
         tags: ['Admin'],
         mode: 'exclude',
+        operationIds: ['GetRealtimeWebSocket'],
       },
     },
   },

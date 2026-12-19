@@ -1,0 +1,42 @@
+@reference "tailwindcss";
+
+:host {
+  @apply h-full grid grid-rows-[auto_1fr_auto];
+}
+
+/* Interactive elements cursor */
+button,
+a[routerLink],
+[routerLink],
+[role="button"] {
+  @apply cursor-pointer;
+}
+
+/* Sidebar transitions */
+aside {
+  @apply transition-transform duration-200 ease-in-out;
+}
+
+/* Scrollbar styling for sidebar nav */
+nav::-webkit-scrollbar {
+  @apply w-1.5;
+}
+
+nav::-webkit-scrollbar-track {
+  @apply bg-transparent;
+}
+
+nav::-webkit-scrollbar-thumb {
+  background-color: var(--border);
+  @apply rounded-full;
+}
+
+nav::-webkit-scrollbar-thumb:hover {
+  background-color: var(--muted-foreground);
+  opacity: 0.5;
+}
+
+/* Main content spacing */
+main {
+  @apply min-h-screen;
+}

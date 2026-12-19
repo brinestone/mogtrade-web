@@ -1,1 +1,109 @@
-<p>console-layout works!</p>
+<mt-nav-bar [signedIn]="signedIn()"/>
+<hlm-sidebar-wrapper>
+  <hlm-sidebar collapsible="offcanvas" variant="sidebar">
+    <hlm-sidebar-header>
+      <a
+        routerLink="/console/dashboard"
+        class="flex items-center gap-2 font-semibold text-lg"
+        aria-label="MogTrade Console"
+        i18n-aria-label
+      >
+        <!-- <ng-icon name="lucideLayoutDashboard" size="24" class="text-primary" /> -->
+        <span i18n="@@console.header.title">MogTrade</span>
+      </a>
+    </hlm-sidebar-header>
+    <hlm-sidebar-content>
+      <hlm-sidebar-group>
+        <div hlmSidebarGroupLabel i18n="@@console.nav.mainNavigation">Main Navigation</div>
+        <div hlmSidebarGroupContent>
+          <ul hlmSidebarMenu>
+            @for (item of navItems(); track item.path) {
+              <li hlmSidebarMenuItem>
+                <a
+                  hlmSidebarMenuButton
+                  routerLink="{{ item.path }}"
+                  #rla="routerLinkActive"
+                  [isActive]="rla.isActive"
+                  routerLinkActive="data-active"
+                  [routerLinkActiveOptions]="{ exact: item.path === '/console/dashboard' }"
+                  [attr.aria-current]="router.url === item.path ? 'page' : null"
+                >
+                  <ng-icon [name]="item.icon" class="shrink-0" aria-hidden="true" />
+                  <span>{{ item.label }}</span>
+                </a>
+              </li>
+            }
+          </ul>
+        </div>
+      </hlm-sidebar-group>
+    </hlm-sidebar-content>
+    <div hlmSidebarFooter>
+      <ul hlmSidebarMenu>
+        <li hlmSidebarMenuItem>
+          <button
+            class="grid grid-cols-[auto_1fr_auto] items-center h-15"
+            hlmSidebarMenuButton
+            [hlmDropdownMenuTrigger]="footerMenu"
+          >
+            <hlm-avatar>
+              <img
+                hlmAvatarImage
+                src="https://api.dicebear.com/11.x/loops/svg?animation=true&backgroundColor=ff2e88,00e5ff,ffe600,7cff00,ff6a00,b400ff&seed={{
+                  initials() ?? 'User'
+                }}"
+                alt="user avatar"
+                i18n-alt
+              />
+              <span hlmAvatarFallback>{{ initials() }}</span>
+            </hlm-avatar>
+            <div class="space-y-1">
+              <p class="line-clamp-1 text-[1.1rem] text-ellipsis font-medium">
+                {{ principal()?.names }}
+              </p>
+              <p class="text-muted-foreground">{{ principal()?.email }}</p>
+            </div>
+            <ng-icon name="lucideChevronDown" />
+          </button>
+          <ng-template #footerMenu>
+            <div hlmDropdownMenu class="w-full min-w-60">
+              @for (item of footerItems(); track $index) {
+                <a class="cursor-pointer" [routerLink]="item.path" hlmDropdownMenuItem>
+                  <ng-icon [name]="item.icon" />
+                  <span>{{ item.label }}</span>
+                </a>
+              }
+              <hlm-dropdown-menu-separator />
+              <button
+                [disabled]="signingOut()"
+                (click)="signOut()"
+                hlmDropdownMenuItem
+                variant="destructive"
+              >
+                <ng-icon name="lucideLogOut" />
+                <span i18n>Sign out</span>
+              </button>
+            </div>
+          </ng-template>
+        </li>
+      </ul>
+    </div>
+  </hlm-sidebar>
+
+  <!-- Main content -->
+  <div class="flex-1 min-h-screen">
+    <!-- Mobile sidebar trigger -->
+    <button
+      hlmSidebarTrigger
+      hlmBtn
+      variant="ghost"
+      size="icon"
+      class="lg:hidden mb-4"
+      [attr.aria-label]="mobileMenuAriaLabel"
+    ></button>
+
+    <!-- Page content -->
+    <main class="p-4 lg:p-6 min-h-screen" role="main" aria-label="Console content">
+      <router-outlet />
+    </main>
+  </div>
+</hlm-sidebar-wrapper>

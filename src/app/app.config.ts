@@ -40,7 +40,7 @@ export const appConfig: ApplicationConfig = {
           return !isPlatformServer(platform);
         },
       }),
-      withNgxsStoragePlugin({ keys: [], namespace: 'mogtrade' }),
+      withNgxsStoragePlugin({ keys: [], namespace: 'mt' }),
     ),
   ],
 };

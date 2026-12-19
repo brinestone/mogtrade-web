@@ -1,0 +1,16 @@
+@reference "tailwindcss";
+
+:host {
+  @apply block;
+}
+
+/* Interactive elements cursor */
+button,
+a[routerLink],
+[routerLink],
+[role="button"],
+tbody tr,
+select,
+input[type="search"] {
+  @apply cursor-pointer;
+}

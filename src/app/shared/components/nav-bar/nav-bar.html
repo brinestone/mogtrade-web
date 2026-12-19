@@ -1,6 +1,6 @@
 <nav hlmNavigationMenu>
   <ul hlmNavigationMenuList>
-    @for (item of links(); track $index) {
+    @for (item of links; track $index) {
       <li hlmNavigationMenuItem>
         <button class="cursor-pointer" hlmNavigationMenuTrigger>
           <span>{{ item.label }}</span>
@@ -41,7 +41,7 @@
   </button>
   @if (!signedIn()) {
     <a routerLink="/auth/login" hlmBtn variant="outline" size="lg" i18n="@@text.login">Login</a>
-  } @else {
+  } @else if (!hideConsoleButton()) {
     <a routerLink="/console" hlmBtn variant="outline" size="lg" i18n>Console</a>
   }
   <mt-theme-switcher />

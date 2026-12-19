@@ -1,0 +1,40 @@
+@reference "tailwindcss";
+
+:host {
+  @apply block;
+}
+
+/* Interactive elements cursor */
+button,
+a[routerLink],
+[routerLink],
+[role="button"],
+tbody tr,
+[hlmCard] a {
+  @apply cursor-pointer;
+}
+
+/* Table responsiveness */
+.overflow-x-auto {
+  @apply -mx-4 px-4 lg:mx-0 lg:px-0;
+}
+
+table {
+  @apply w-full;
+}
+
+th, td {
+  @apply whitespace-nowrap;
+}
+
+/* Badge colors for dark mode */
+@media (prefers-color-scheme: dark) {
+  .bg-green-100 { @apply bg-green-900/30; }
+  .text-green-800 { @apply text-green-400; }
+  .bg-red-100 { @apply bg-red-900/30; }
+  .text-red-800 { @apply text-red-400; }
+  .bg-blue-100 { @apply bg-blue-900/30; }
+  .text-blue-800 { @apply text-blue-400; }
+  .bg-yellow-100 { @apply bg-yellow-900/30; }
+  .text-yellow-800 { @apply text-yellow-400; }
+}

@@ -17,13 +17,14 @@ import { isSignedIn } from '../store/selectors';
 
 const REFRESH_ATTEMPTED = new HttpContextToken<boolean>(() => false);
 const REFRESH_PATH = '/api/v1/auth/refresh';
+const refreshSkipList = ['/auth/refresh', '/auth/logout', '/auth/login/credential'];
 
-function isRefreshRequest(url: string): boolean {
+function shouldSkipRefresh(url: string): boolean {
   try {
     const parsed = new URL(url, environment.apiOrigin);
-    return parsed.pathname.endsWith(REFRESH_PATH);
+    return refreshSkipList.some((i) => parsed.pathname.endsWith(i));
   } catch {
-    return url.includes(REFRESH_PATH);
+    return refreshSkipList.some((i) => url.endsWith(i));
   }
 }
 
@@ -87,7 +88,7 @@ export const autoRefreshInterceptor: HttpInterceptorFn = (req, next) => {
 
   const store = inject(Store);
   const platform = inject(PLATFORM_ID);
-  const skipRefresh = isRefreshRequest(req.url) || req.context.get(REFRESH_ATTEMPTED);
+  const skipRefresh = shouldSkipRefresh(req.url) || req.context.get(REFRESH_ATTEMPTED);
 
   if (isPlatformBrowser(platform)) {
     const authService = inject(AuthService);
