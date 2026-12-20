@@ -26,6 +26,7 @@ export * from './get-orders-response-content.zod';
 export * from './get-prefs-output-payload.zod';
 export * from './get-presigned-upload-url-params.zod';
 export * from './get-presigned-upload-url-response-content.zod';
+export * from './get-economy-stats-response-content.zod';
 export * from './get-realtime-ticket-response-content.zod';
 export * from './get-user-stats-response-content.zod';
 export * from './get-wallet-info-response-content.zod';

@@ -23,9 +23,11 @@ import type {
 } from 'rxjs';
 
 import {
+  GetEconomyStatsResponseContent,
   GetUserStatsResponseContent
 } from '../../schemas';
 import type {
+  GetEconomyStatsResponseContentOutput,
   GetUserStatsResponseContentOutput
 } from '../../schemas';
 
@@ -120,6 +122,38 @@ export class StatsService {
       }
     ).pipe(map(data => GetUserStatsResponseContent.parse(data)));
   }
+
+  getEconomyStats( options?: HttpClientBodyOptions): Observable<GetEconomyStatsResponseContentOutput>;
+  getEconomyStats( options?: HttpClientEventOptions): Observable<HttpEvent<GetEconomyStatsResponseContentOutput>>;
+  getEconomyStats( options?: HttpClientResponseOptions): Observable<AngularHttpResponse<GetEconomyStatsResponseContentOutput>>;
+  getEconomyStats(
+     options?: HttpClientObserveOptions): Observable<GetEconomyStatsResponseContentOutput | HttpEvent<GetEconomyStatsResponseContentOutput> | AngularHttpResponse<GetEconomyStatsResponseContentOutput>> {
+    if (options?.observe === 'events') {
+      return this.http.get<GetEconomyStatsResponseContentOutput>(
+      `/api/v1/stats/economy`,{
+        ...(options as Omit<NonNullable<typeof options>, 'observe'>),
+        observe: 'events',
+      }
+    ).pipe(map(event => event instanceof AngularHttpResponse ? event.clone({ body: GetEconomyStatsResponseContent.parse(event.body) }) : event));
+    }
+
+    if (options?.observe === 'response') {
+      return this.http.get<GetEconomyStatsResponseContentOutput>(
+      `/api/v1/stats/economy`,{
+        ...(options as Omit<NonNullable<typeof options>, 'observe'>),
+        observe: 'response',
+      }
+    ).pipe(map(response => response.clone({ body: GetEconomyStatsResponseContent.parse(response.body) })));
+    }
+
+    return this.http.get<GetEconomyStatsResponseContentOutput>(
+      `/api/v1/stats/economy`,{
+        ...(options as Omit<NonNullable<typeof options>, 'observe'>),
+        observe: 'body',
+      }
+    ).pipe(map(data => GetEconomyStatsResponseContent.parse(data)));
+  }
 };
 
+export type GetEconomyStatsClientResult = NonNullable<GetEconomyStatsResponseContentOutput>
 export type GetUserStatsClientResult = NonNullable<GetUserStatsResponseContentOutput>

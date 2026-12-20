@@ -13,38 +13,110 @@
   <section aria-labelledby="stats-heading">
     <h2 id="stats-heading" class="sr-only" i18n="@@dashboard.stats.heading">Account Statistics</h2>
     <div class="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
-      @for (stat of stats(); track stat.label) {
+      @if (loading()) {
+        <hlm-card class="animate-pulse">
+          <div hlmCardHeader class="flex flex-row items-center justify-between space-y-0 pb-2">
+            <div class="space-y-1">
+              <h3 hlmCardTitle class="text-sm font-medium text-muted-foreground" i18n="@@dashboard.stats.totalBalance">Total Balance</h3>
+              <p hlmCardDescription class="text-2xl font-bold tracking-tight">—</p>
+            </div>
+          </div>
+        </hlm-card>
+        <hlm-card class="animate-pulse">
+          <div hlmCardHeader class="flex flex-row items-center justify-between space-y-0 pb-2">
+            <div class="space-y-1">
+              <h3 hlmCardTitle class="text-sm font-medium text-muted-foreground" i18n="@@dashboard.stats.openOrders">Open Orders</h3>
+              <p hlmCardDescription class="text-2xl font-bold tracking-tight">—</p>
+            </div>
+          </div>
+        </hlm-card>
+        <hlm-card class="animate-pulse">
+          <div hlmCardHeader class="flex flex-row items-center justify-between space-y-0 pb-2">
+            <div class="space-y-1">
+              <h3 hlmCardTitle class="text-sm font-medium text-muted-foreground" i18n="@@dashboard.stats.portfolioValue">Portfolio Value</h3>
+              <p hlmCardDescription class="text-2xl font-bold tracking-tight">—</p>
+            </div>
+          </div>
+        </hlm-card>
+        <hlm-card class="animate-pulse">
+          <div hlmCardHeader class="flex flex-row items-center justify-between space-y-0 pb-2">
+            <div class="space-y-1">
+              <h3 hlmCardTitle class="text-sm font-medium text-muted-foreground" i18n="@@dashboard.stats.volume24h">24h Volume</h3>
+              <p hlmCardDescription class="text-2xl font-bold tracking-tight">—</p>
+            </div>
+          </div>
+        </hlm-card>
+      } @else {
         <hlm-card class="transition-shadow hover:shadow-md">
           <div hlmCardHeader class="flex flex-row items-center justify-between space-y-0 pb-2">
             <div class="space-y-1">
-              <h3 hlmCardTitle class="text-sm font-medium text-muted-foreground">
-                {{ stat.label }}
-              </h3>
+              <h3 hlmCardTitle class="text-sm font-medium text-muted-foreground" i18n="@@dashboard.stats.totalBalance">Total Balance</h3>
               <p hlmCardDescription class="text-2xl font-bold tracking-tight">
-                {{ stat.value }}
+                {{ getTotalBalance() }}
               </p>
             </div>
             <div class="h-10 w-10 rounded-lg bg-primary/10 flex items-center justify-center" aria-hidden="true">
-              <ng-icon [name]="stat.icon" size="20" class="text-primary" />
+              <ng-icon name="lucideDollarSign" size="20" class="text-primary" />
             </div>
           </div>
           <div hlmCardContent class="pt-0">
-            @if (stat.change) {
-              <div class="flex items-center gap-1">
-                <ng-icon
-                  [name]="stat.changeType === 'up' ? 'lucideTrendingUp' : 'lucideTrendingDown'"
-                  size="14"
-                  [class]="stat.changeType === 'up' ? 'text-green-500' : 'text-red-500'"
-                  aria-hidden="true"
-                />
-                <span [class]="stat.changeType === 'up' ? 'text-green-500' : 'text-red-500'" class="text-sm font-medium">
-                  {{ stat.change }}
-                </span>
-                <span class="text-xs text-muted-foreground">{{ stat.description }}</span>
-              </div>
+            @if (economyStats()?.user?.walletBalance) {
+              <p class="text-xs text-muted-foreground" i18n="@@dashboard.stats.walletBalanceDesc">Wallet balance</p>
             } @else {
-              <p class="text-xs text-muted-foreground">{{ stat.description }}</p>
+              <p class="text-xs text-muted-foreground" i18n="@@dashboard.stats.authRequired">Authentication required</p>
             }
+          </div>
+        </hlm-card>
+        <hlm-card class="transition-shadow hover:shadow-md">
+          <div hlmCardHeader class="flex flex-row items-center justify-between space-y-0 pb-2">
+            <div class="space-y-1">
+              <h3 hlmCardTitle class="text-sm font-medium text-muted-foreground" i18n="@@dashboard.stats.openOrders">Open Orders</h3>
+              <p hlmCardDescription class="text-2xl font-bold tracking-tight">
+                {{ getOpenOrders() }}
+              </p>
+            </div>
+            <div class="h-10 w-10 rounded-lg bg-primary/10 flex items-center justify-center" aria-hidden="true">
+              <ng-icon name="lucideShoppingBag" size="20" class="text-primary" />
+            </div>
+          </div>
+          <div hlmCardContent class="pt-0">
+            <p class="text-xs text-muted-foreground" i18n="@@dashboard.stats.openOrdersDesc">Orders pending execution</p>
+          </div>
+        </hlm-card>
+        <hlm-card class="transition-shadow hover:shadow-md">
+          <div hlmCardHeader class="flex flex-row items-center justify-between space-y-0 pb-2">
+            <div class="space-y-1">
+              <h3 hlmCardTitle class="text-sm font-medium text-muted-foreground" i18n="@@dashboard.stats.portfolioValue">Portfolio Value</h3>
+              <p hlmCardDescription class="text-2xl font-bold tracking-tight">
+                {{ getPortfolioValue() }}
+              </p>
+            </div>
+            <div class="h-10 w-10 rounded-lg bg-primary/10 flex items-center justify-center" aria-hidden="true">
+              <ng-icon name="lucidePieChart" size="20" class="text-primary" />
+            </div>
+          </div>
+          <div hlmCardContent class="pt-0">
+            @if (economyStats()?.user?.portfolioValue) {
+              <p class="text-xs text-muted-foreground" i18n="@@dashboard.stats.portfolioValueDesc">Your portfolio value</p>
+            } @else {
+              <p class="text-xs text-muted-foreground" i18n="@@dashboard.stats.authRequired">Authentication required</p>
+            }
+          </div>
+        </hlm-card>
+        <hlm-card class="transition-shadow hover:shadow-md">
+          <div hlmCardHeader class="flex flex-row items-center justify-between space-y-0 pb-2">
+            <div class="space-y-1">
+              <h3 hlmCardTitle class="text-sm font-medium text-muted-foreground" i18n="@@dashboard.stats.volume24h">24h Volume</h3>
+              <p hlmCardDescription class="text-2xl font-bold tracking-tight">
+                {{ getTotalTradeVolume() }}
+              </p>
+            </div>
+            <div class="h-10 w-10 rounded-lg bg-primary/10 flex items-center justify-center" aria-hidden="true">
+              <ng-icon name="lucideActivity" size="20" class="text-primary" />
+            </div>
+          </div>
+          <div hlmCardContent class="pt-0">
+            <p class="text-xs text-muted-foreground" i18n="@@dashboard.stats.volume24hDesc">Total trade volume in last 24h</p>
           </div>
         </hlm-card>
       }
