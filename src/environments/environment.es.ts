@@ -1,1 +1,5 @@
-export const environment = {apiOrigin: ''};
+export const environment = {
+  apiOrigin: '',
+  realtimePath: '/realtime/ws',
+  realtimeTicketPath: '/realtime/ticket',
+};

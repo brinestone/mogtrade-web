@@ -1,29 +1,35 @@
-import { Component, inject, signal } from '@angular/core';
-import { NgIcon, provideIcons } from '@ng-icons/core';
 import { TitleCasePipe } from '@angular/common';
+import { Component, inject, signal } from '@angular/core';
+import { RouterLink } from '@angular/router';
+import { selectPrincipal } from '@app/features/auth/store/selectors';
+import { NgIcon, provideIcons } from '@ng-icons/core';
 import {
-  lucideTrendingUp,
-  lucideTrendingDown,
-  lucideDollarSign,
-  lucideWallet,
-  lucideShoppingBag,
-  lucidePieChart,
   lucideActivity,
   lucideClock,
+  lucideDollarSign,
+  lucidePieChart,
+  lucideShoppingBag,
+  lucideTrendingDown,
+  lucideTrendingUp,
+  lucideWallet,
 } from '@ng-icons/lucide';
-import { HlmCard, HlmCardHeader, HlmCardTitle, HlmCardContent, HlmCardDescription } from '@spartan-ng/helm/card';
-import { HlmButton } from '@spartan-ng/helm/button';
-import { RouterLink } from '@angular/router';
 import { Store } from '@ngxs/store';
-import { selectPrincipal } from '@app/features/auth/store/selectors';
+import { HlmButton } from '@spartan-ng/helm/button';
 import {
-  HlmTableContainer,
+  HlmCard,
+  HlmCardContent,
+  HlmCardDescription,
+  HlmCardHeader,
+  HlmCardTitle,
+} from '@spartan-ng/helm/card';
+import {
   HlmTable,
-  HlmTHead,
+  HlmTableContainer,
   HlmTBody,
-  HlmTr,
-  HlmTh,
   HlmTd,
+  HlmTh,
+  HlmTHead,
+  HlmTr,
 } from '@spartan-ng/helm/table';
 
 type StatCard = {
@@ -152,10 +158,38 @@ export class DashboardPage {
   ]);
 
   readonly recentActivity = signal<Activity[]>([
-    { type: 'buy', asset: 'BTC/USDT', amount: '0.05', price: '$45,200', time: '2 min ago', status: 'filled' },
-    { type: 'sell', asset: 'ETH/USDT', amount: '1.2', price: '$2,850', time: '15 min ago', status: 'filled' },
-    { type: 'deposit', asset: 'USDT', amount: '5,000', price: '', time: '1 hour ago', status: 'completed' },
-    { type: 'buy', asset: 'SOL/USDT', amount: '50', price: '$98.50', time: '3 hours ago', status: 'pending' },
+    {
+      type: 'buy',
+      asset: 'BTC/USDT',
+      amount: '0.05',
+      price: '$45,200',
+      time: '2 min ago',
+      status: 'filled',
+    },
+    {
+      type: 'sell',
+      asset: 'ETH/USDT',
+      amount: '1.2',
+      price: '$2,850',
+      time: '15 min ago',
+      status: 'filled',
+    },
+    {
+      type: 'deposit',
+      asset: 'USDT',
+      amount: '5,000',
+      price: '',
+      time: '1 hour ago',
+      status: 'completed',
+    },
+    {
+      type: 'buy',
+      asset: 'SOL/USDT',
+      amount: '50',
+      price: '$98.50',
+      time: '3 hours ago',
+      status: 'pending',
+    },
   ]);
 
   getTypeBadgeClass(type: Activity['type']): string {
