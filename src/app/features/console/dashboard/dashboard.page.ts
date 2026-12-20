@@ -31,15 +31,8 @@ import {
   HlmTHead,
   HlmTr,
 } from '@spartan-ng/helm/table';
-
-type StatCard = {
-  label: string;
-  value: string;
-  change?: string;
-  changeType?: 'up' | 'down';
-  icon: string;
-  description?: string;
-};
+import { StatsService } from '@mogtrade/sdk/services';
+import type { GetEconomyStatsResponseContentOutput } from '@mogtrade/sdk/schemas';
 
 type QuickAction = {
   label: string;
@@ -56,6 +49,8 @@ type Activity = {
   time: string;
   status: 'filled' | 'pending' | 'completed';
 };
+
+type EconomyStats = GetEconomyStatsResponseContentOutput;
 
 @Component({
   imports: [
@@ -94,41 +89,12 @@ type Activity = {
 })
 export class DashboardPage {
   private readonly store = inject(Store);
+  private readonly statsService = inject(StatsService);
 
   readonly principal = this.store.selectSignal(selectPrincipal);
 
-  readonly stats = signal<StatCard[]>([
-    {
-      label: $localize`:@@dashboard.stats.totalBalance:Total Balance`,
-      value: '$12,450.00',
-      change: '+5.2%',
-      changeType: 'up',
-      icon: 'lucideDollarSign',
-      description: $localize`:@@dashboard.stats.vsLastMonth:vs last month`,
-    },
-    {
-      label: $localize`:@@dashboard.stats.openOrders:Open Orders`,
-      value: '3',
-      icon: 'lucideShoppingBag',
-      description: $localize`:@@dashboard.stats.pendingExecution:pending execution`,
-    },
-    {
-      label: $localize`:@@dashboard.stats.portfolioValue:Portfolio Value`,
-      value: '$10,200.00',
-      change: '+2.1%',
-      changeType: 'up',
-      icon: 'lucidePieChart',
-      description: $localize`:@@dashboard.stats.vsLastWeek:vs last week`,
-    },
-    {
-      label: $localize`:@@dashboard.stats.volume24h:24h Volume`,
-      value: '$1,250.00',
-      change: '-1.3%',
-      changeType: 'down',
-      icon: 'lucideActivity',
-      description: $localize`:@@dashboard.stats.vsYesterday:vs yesterday`,
-    },
-  ]);
+  readonly loading = signal(false);
+  readonly economyStats = signal<EconomyStats | null>(null);
 
   readonly quickActions = signal<QuickAction[]>([
     {
@@ -191,6 +157,39 @@ export class DashboardPage {
       status: 'pending',
     },
   ]);
+
+  constructor() {
+    this.loadEconomyStats();
+  }
+
+  private loadEconomyStats(): void {
+    this.loading.set(true);
+    this.statsService.getEconomyStats().subscribe({
+      next: (stats: GetEconomyStatsResponseContentOutput) => {
+        this.economyStats.set(stats);
+        this.loading.set(false);
+      },
+      error: () => {
+        this.loading.set(false);
+      },
+    });
+  }
+
+  getTotalBalance(): string {
+    return this.economyStats()?.user?.walletBalance ?? $localize`:@@dashboard.stats.notAvailable:N/A`;
+  }
+
+  getOpenOrders(): string {
+    return String(this.economyStats()?.public.totalOrdersCount ?? 0);
+  }
+
+  getPortfolioValue(): string {
+    return this.economyStats()?.user?.portfolioValue ?? $localize`:@@dashboard.stats.notAvailable:N/A`;
+  }
+
+  getTotalTradeVolume(): string {
+    return this.economyStats()?.public.totalTradeVolume ?? $localize`:@@dashboard.stats.notAvailable:N/A`;
+  }
 
   getTypeBadgeClass(type: Activity['type']): string {
     switch (type) {
